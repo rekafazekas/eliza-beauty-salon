@@ -47,14 +47,29 @@
   gap: 5px;
   box-shadow: 0 16px 36px #65304052;
 }
-.botanical .intro .design-icon, .botanical .guarantee h2 .design-icon,
-.botanical .newsletter h2 .design-icon {
+.botanical .section-icon {
   display: block;
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 18px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  color: var(--color-brand-primary);
 }
-.botanical .intro .design-icon { color: var(--color-brand-primary); }
+.botanical .center .section-icon { margin-inline: auto; }
+.botanical .guarantee .section-icon { color: var(--color-brand-bg); }
+
+.botanical :is(.intro, .about, .faq) { position: relative; }
+.botanical :is(.intro, .about, .faq)::after {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 72px;
+  height: 22px;
+  transform: translateX(-50%);
+  opacity: .55;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 72 22%27 fill=%27none%27 stroke=%27%238a4658%27 stroke-width=%271.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 15c16 0 24 3 35 0S55 8 68 8M38 15c-9 0-14-4-16-9 8 0 13 3 16 9Zm9-3c3-7 8-10 15-10-3 6-8 9-15 10Z%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .botanical .botanical-border .botanical-branch {
   position: absolute;
   width: min(23vw, 280px);
@@ -66,7 +81,12 @@
 }
 .botanical .guarantee .botanical-border .botanical-branch { color: #ffd2de; }
 .botanical .treatment img { box-shadow: 0 18px 38px #703e4d45; }
-.botanical .treatment h3 .design-icon { margin-right: 10px; color: var(--color-brand-primary); }
+.botanical .treatment h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.botanical .treatment h3 .design-icon { color: var(--color-brand-primary); }
 .botanical .step-number {
   background: #f5e0dd;
   box-shadow: 0 9px 20px #74424f36;
@@ -84,7 +104,6 @@
   text-align: center;
 }
 .botanical .newsletter { box-shadow: 0 25px 48px #733e4c41; }
-.botanical .newsletter h2 .design-icon { margin-left: 0; color: var(--color-brand-primary); }
 
 @media (max-width: 680px) {
   .botanical-canopy .botanical-branch { opacity: .24; }
