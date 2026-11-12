@@ -1,0 +1,95 @@
+.design-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  vertical-align: middle;
+}
+.btn .design-icon { width: 19px; height: 19px; margin-right: 8px; }
+.contact-info .design-icon { width: 19px; height: 19px; margin-right: 10px; }
+
+.botanical {
+  --color-brand-bg: #fdf6f2;
+  --color-brand-surface: #efdcd7;
+  --color-brand-primary: #8a4658;
+  --line: #dcc3bc;
+}
+.botanical .header { background: #fff6f0ed; }
+.botanical .hero {
+  background: radial-gradient(ellipse at 50% 46%, #fff9f3 12%, #f0d8d2 80%);
+  padding-bottom: 25px;
+  border-radius: 0 0 48% 45% / 0 0 6% 5%;
+}
+.botanical .hero-copy { position: relative; z-index: 1; }
+.botanical-canopy, .botanical-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.botanical-canopy .botanical-branch {
+  position: absolute;
+  width: clamp(150px, 29vw, 410px);
+  color: #a45a6a;
+  opacity: .47;
+}
+.botanical-canopy .botanical-branch:first-child { top: -55px; left: -30px; transform: rotate(105deg); }
+.botanical-canopy .botanical-branch:last-child { top: 80px; right: -45px; transform: rotate(-38deg); }
+.botanical .hero-photo { max-width: 1100px; }
+.botanical .hero-photo img {
+  border-radius: 48% 44% 42% 39% / 54% 46% 55% 42%;
+  box-shadow: 0 31px 62px #713b485c;
+}
+.botanical .hero-photo::before { background: #bd778e45; }
+.botanical .hero-photo::after { border-color: #9a536a91; }
+.botanical .leaf-note {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 16px 36px #65304052;
+}
+.botanical .intro .design-icon, .botanical .guarantee h2 .design-icon,
+.botanical .newsletter h2 .design-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 18px;
+}
+.botanical .intro .design-icon { color: var(--color-brand-primary); }
+.botanical .botanical-border .botanical-branch {
+  position: absolute;
+  width: min(23vw, 280px);
+  top: -38px;
+  right: -28px;
+  color: #9c5669;
+  opacity: .35;
+  transform: rotate(115deg);
+}
+.botanical .guarantee .botanical-border .botanical-branch { color: #ffd2de; }
+.botanical .treatment img { box-shadow: 0 18px 38px #703e4d45; }
+.botanical .treatment h3 .design-icon { margin-right: 10px; color: var(--color-brand-primary); }
+.botanical .step-number {
+  background: #f5e0dd;
+  box-shadow: 0 9px 20px #74424f36;
+  position: relative;
+}
+.botanical .step-number span {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  border-radius: 50%;
+  background: var(--color-brand-primary);
+  color: white;
+  font: 500 13px/24px var(--font-body);
+  width: 24px;
+  text-align: center;
+}
+.botanical .newsletter { box-shadow: 0 25px 48px #733e4c41; }
+.botanical .newsletter h2 .design-icon { margin-left: 0; color: var(--color-brand-primary); }
+
+@media (max-width: 680px) {
+  .botanical-canopy .botanical-branch { opacity: .24; }
+  .botanical-canopy .botanical-branch:first-child { top: -45px; left: -49px; }
+  .botanical-canopy .botanical-branch:last-child { top: 175px; right: -58px; }
+  .botanical .step-number { position: absolute; }
+  .botanical .leaf-note .design-icon { width: 17px; height: 17px; }
+}

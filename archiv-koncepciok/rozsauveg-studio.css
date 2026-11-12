@@ -1,0 +1,101 @@
+.design-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  vertical-align: middle;
+}
+.btn .design-icon { width: 19px; height: 19px; margin-right: 8px; }
+.contact-info .design-icon { width: 19px; height: 19px; margin-right: 10px; }
+
+.rose-studio {
+  --color-brand-bg: #fff5f8;
+  --color-brand-surface: #f0d7e0;
+  --color-brand-primary: #883f58;
+  --color-brand-secondary: #683044;
+  --color-brand-accent: #ab7b8a;
+  --line: #d8b6c2;
+}
+.rose-studio .header {
+  background: #fff0f6dd;
+  border-bottom: 1px solid #c796a990;
+}
+.rose-studio .hero {
+  background: radial-gradient(ellipse at 85% 35%, #c6889d85, transparent 54%), linear-gradient(135deg,#fff8fa,#f0d4de);
+}
+.rose-studio .hero-art::before {
+  inset: 36px -36px -9px 34px;
+  border-radius: 14px;
+  border: 1px solid #fff9;
+  background: repeating-linear-gradient(90deg,#fff6 0 2px,transparent 4px 11px,#78394e22 13px), linear-gradient(145deg,#f2cad9,#b87590);
+  box-shadow: 0 23px 60px #5a24384f, inset 0 1px 4px #fff;
+}
+.rose-studio .hero-art::after { display: none; }
+.rose-studio .main-photo {
+  border: 4px solid transparent;
+  background: linear-gradient(145deg,#fff9fc,#a47784,#f8dfe6,#b78695) border-box;
+  box-shadow: 15px 22px 45px #5b293d70;
+}
+.rose-studio .detail-photo {
+  border: 4px solid #fce4ed;
+  box-shadow: 10px 16px 30px #51203575;
+}
+.metal-frame {
+  position: absolute;
+  z-index: 2;
+  inset: -13px 12px 36px 36px;
+  border: 1px solid #fff9;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px #a57386;
+  pointer-events: none;
+}
+.metal-frame i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff,#926b7a);
+  box-shadow: 0 1px 3px #51203580;
+}
+.metal-frame i:nth-child(1) { top: 7px; left: 7px; }
+.metal-frame i:nth-child(2) { top: 7px; right: 7px; }
+.metal-frame i:nth-child(3) { bottom: 7px; left: 7px; }
+.metal-frame i:nth-child(4) { bottom: 7px; right: 7px; }
+.rose-studio .photo-label {
+  background: #fff0f3c9;
+  backdrop-filter: blur(12px);
+  border: 1px solid #fff9;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 12px 28px #5424374d;
+}
+.rose-studio .photo-label .design-icon { display: block; margin-bottom: 5px; color: var(--color-brand-primary); }
+.rose-studio .trustline span::before { content: none; }
+.rose-studio .trustline .design-icon, .rose-studio .tag .design-icon,
+.rose-studio .guarantee h3 .design-icon { margin-right: 8px; color: var(--color-brand-primary); }
+.rose-studio .treatments, .rose-studio .newsletter { background: #f1d9e3; }
+.rose-studio .treatment, .rose-studio .contact-form, .rose-studio .guarantee {
+  background: linear-gradient(145deg,#fff9fc,#f7e3eb);
+  border: 1px solid #fff;
+  box-shadow: 0 18px 34px #74334c40, inset 0 0 0 1px #bd8b9c4d;
+}
+.rose-studio .step, .rose-studio .book-icon {
+  background: linear-gradient(145deg,#fffaff,#dfb7c7);
+  box-shadow: 0 5px 11px #682c4440;
+}
+.rose-studio .reviews {
+  background: linear-gradient(125deg,#542539,#80435c);
+}
+.rose-studio .review {
+  padding: 20px;
+  border: 1px solid #ffdeec51;
+  border-radius: 12px;
+  background: #ffe6f00d;
+  box-shadow: 0 13px 24px #32102042;
+}
+
+@media (max-width: 680px) {
+  .rose-studio .hero-art::before { inset: 25px -12px -5px 20px; }
+  .metal-frame { inset: -9px 6px 22px 24px; }
+  .rose-studio .photo-label { padding: 8px 10px; }
+  .rose-studio .photo-label .design-icon { width: 17px; height: 17px; }
+}

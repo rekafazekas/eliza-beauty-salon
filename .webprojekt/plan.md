@@ -28,9 +28,6 @@ Középre rendezett nyitó szakasz és széles fotókompozíció finom papírtex
 
 ## Megtekintés
 
-Az `index.html` böngészőből nyitható meg. A három koncepcióhoz közvetlenül is el lehet jutni.
+A kiválasztott 4. koncepció, a **Botanikus nyugalom**, a projekt [kezdőoldala](../index.html).
 
-- [A privát szalon](../koncepcio-1-a-privat-szalon.html)
-- [Személyre szabott gondoskodás](../koncepcio-2-szemelyre-szabott-gondoskodas.html)
-- [Természetes harmónia](../koncepcio-3-termeszetes-harmonia.html)
-
+Az 1., 2., 3. és 5. változat az [archivált koncepciók áttekintő oldaláról](../archiv-koncepciok/index.html) nyitható meg.
