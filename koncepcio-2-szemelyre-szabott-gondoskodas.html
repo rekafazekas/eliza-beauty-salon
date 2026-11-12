@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Személyre szabott bőrfiatalítás és figyelmes gondoskodás Sipos Eliza mesterkozmetikustól Budapesten."><title>Személyre szabott gondoskodás | Eliza Beauty Salon</title>
+<link rel="icon" href="eliza-alapanyag/logo/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script>if(window.tailwind){tailwind.config={theme:{extend:{colors:{'brand-primary':'var(--color-brand-primary)','brand-secondary':'var(--color-brand-secondary)','brand-accent':'var(--color-brand-accent)','brand-bg':'var(--color-brand-bg)','brand-surface':'var(--color-brand-surface)','brand-text':'var(--color-brand-text)','brand-muted':'var(--color-brand-muted)'},fontFamily:{heading:'var(--font-heading)',body:'var(--font-body)'}}}}}</script>
+<style>
+:root {
+  --color-brand-primary:#8E4A5A;
+  --color-brand-secondary:#6E3644;
+  --color-brand-accent:#C9A27E;
+  --color-brand-bg:#FAF6F2;
+  --color-brand-surface:#F1E6DF;
+  --color-brand-text:#2E2626;
+  --color-brand-muted:#6B5F5C;
+  --font-heading:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Jost',system-ui,sans-serif;
+  --line:#E3D6CF
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:112px
+}
+body {
+  margin:0;
+  background:var(--color-brand-bg);
+  color:var(--color-brand-text);
+  font-family:var(--font-body);
+  font-size:18px;
+  line-height:1.65
+}
+h1,h2,h3,p,figure,blockquote {
+  margin:0
+}
+h1,h2,h3 {
+  font-family:var(--font-heading);
+  font-weight:500;
+  line-height:1.12
+}
+h1 {
+  font-size:clamp(40px,4.6vw,64px);
+  letter-spacing:-.035em
+}
+h2 {
+  font-size:clamp(32px,3.4vw,44px);
+  letter-spacing:-.025em
+}
+h3 {
+  font-size:28px;
+  font-weight:600
+}
+p {
+  color:var(--color-brand-muted)
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+button,input,textarea {
+  font:inherit
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible {
+  outline:3px solid var(--color-brand-primary);
+  outline-offset:5px
+}
+img {
+  display:block;
+  max-width:100%;
+  object-fit:cover
+}
+button {
+  cursor:pointer
+}
+.wrap {
+  max-width:1200px;
+  margin:auto;
+  padding:0 32px
+}
+.section {
+  padding:104px 0
+}
+.kicker {
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--color-brand-primary);
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  gap:16px
+}
+.kicker:before {
+  content:'';
+  width:32px;
+  height:12px;
+  border:1px solid var(--color-brand-accent);
+  border-left:0;
+  flex-shrink:0
+}
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  background:var(--color-brand-primary);
+  color:#fff;
+  border:1px solid var(--color-brand-primary);
+  border-radius:999px;
+  padding:17px 29px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  line-height:1.25;
+  transition:background .25s,transform .25s,box-shadow .25s
+}
+.btn:hover {
+  background:var(--color-brand-secondary);
+  transform:translateY(-2px);
+  box-shadow:5px 9px 16px #6e36441c
+}
+.link {
+  display:inline-block;
+  color:var(--color-brand-primary);
+  border-bottom:1px solid #8e4a5a66;
+  padding:4px 0;
+  font-size:16px
+}
+.skip {
+  position:fixed;
+  top:-90px;
+  left:20px;
+  background:white;
+  z-index:100;
+  padding:12px
+}
+.skip:focus {
+  top:12px
+}
+.concept {
+  background:#F1E6DF;
+  text-align:center;
+  font-size:12px;
+  padding:6px 20px
+}
+.concept a {
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+.header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:#faf6f2eb;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #e3d6cf66;
+  transition:box-shadow .3s
+}
+.header.scrolled {
+  box-shadow:0 6px 22px #2e26260a
+}
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:96px;
+  gap:24px
+}
+.logo {
+  width:130px;
+  height:65px;
+  object-fit:contain
+}
+.navlinks {
+  display:flex;
+  gap:32px;
+  align-items:center;
+  font-size:15px
+}
+.navlinks a:not(.btn) {
+  padding:10px 0
+}
+.navlinks a:hover {
+  color:var(--color-brand-primary)
+}
+.menu {
+  display:none;
+  border:1px solid var(--line);
+  background:transparent;
+  padding:8px 16px;
+  border-radius:24px;
+  color:var(--color-brand-primary)
+}
+.hero {
+  overflow:hidden
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.04fr 1fr;
+  gap:64px;
+  align-items:center;
+  padding:64px 0 80px;
+  min-height:730px
+}
+.hero-copy {
+  z-index:2;
+  padding-bottom:24px
+}
+.hero-copy>p {
+  max-width:460px;
+  margin:24px 0 32px
+}
+.hero-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px 24px
+}
+.hero-note {
+  margin-top:40px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  font-size:14px;
+  color:var(--color-brand-muted)
+}
+.seal {
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--color-brand-accent);
+  border-radius:50%;
+  color:var(--color-brand-primary);
+  font-family:var(--font-heading);
+  font-size:24px
+}
+.hero-art {
+  position:relative;
+  height:555px
+}
+.hero-art:before {
+  content:'';
+  position:absolute;
+  inset:55px -80px -10px 75px;
+  background:#e8d5ca80;
+  border-radius:160px 0 0 16px
+}
+.hero-art:after {
+  content:'';
+  position:absolute;
+  inset:-18px 24px 32px 40px;
+  border:1px solid var(--color-brand-accent);
+  border-radius:16px;
+  z-index:0
+}
+.main-photo {
+  position:absolute;
+  top:0;
+  right:0;
+  width:84%;
+  height:475px;
+  border-radius:16px;
+  box-shadow:20px 24px 38px #5c3d3821;
+  z-index:1
+}
+.detail-photo {
+  position:absolute;
+  bottom:0;
+  left:-32px;
+  width:49%;
+  height:220px;
+  border:7px solid var(--color-brand-bg);
+  border-radius:16px;
+  box-shadow:12px 20px 28px #5c3d3829;
+  z-index:3
+}
+.photo-label {
+  position:absolute;
+  right:0;
+  bottom:12px;
+  z-index:3;
+  width:42%;
+  font-size:12px;
+  line-height:1.5
+}
+.art-line {
+  position:absolute;
+  width:98px;
+  height:98px;
+  right:-35px;
+  top:260px;
+  border:1px solid #8e4a5a60;
+  border-radius:50%;
+  z-index:2;
+  animation:breathe 7s ease-in-out infinite
+}
+.trustline {
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding:24px 0;
+  gap:20px;
+  font-size:14px;
+  color:var(--color-brand-muted)
+}
+.trustline span:before {
+  content:'✧';
+  color:var(--color-brand-primary);
+  font-size:23px;
+  margin-right:12px
+}
+.treatments {
+  background:#F1E6DF80;
+  border-top:1px solid var(--line)
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  gap:48px;
+  align-items:flex-end;
+  margin-bottom:48px
+}
+.section-head>p {
+  max-width:380px;
+  font-size:16px
+}
+.treatment-grid {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:32px
+}
+.treatment {
+  padding:40px;
+  background:#faf6f2;
+  border:1px solid #fff;
+  border-radius:16px;
+  box-shadow:12px 14px 24px #5c3d3809
+}
+.treatment:last-child {
+  margin-top:48px;
+  margin-bottom:-32px;
+  background:#ffffff88
+}
+.treatment h3 {
+  font-size:36px;
+  margin-bottom:16px
+}
+.treatment p {
+  font-size:17px;
+  margin-bottom:24px
+}
+.tag {
+  font-size:12px;
+  letter-spacing:.06em;
+  color:var(--color-brand-primary);
+  margin-bottom:16px;
+  display:block
+}
+.price-row {
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  font-size:15px;
+  border-top:1px solid var(--line);
+  padding:16px 0
+}
+.price-row strong {
+  font-weight:500;
+  white-space:nowrap
+}
+.treatment .link {
+  margin-top:16px
+}
+.about {
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:96px;
+  align-items:start
+}
+.expert-panel {
+  padding:48px 40px;
+  background:var(--color-brand-surface);
+  position:relative;
+  border-radius:16px;
+  margin:16px 0 0 16px
+}
+.expert-panel:before {
+  content:'';
+  position:absolute;
+  inset:-16px 16px 16px -16px;
+  border:1px solid var(--color-brand-accent);
+  border-radius:16px;
+  pointer-events:none
+}
+.monogram {
+  font:500 100px/.9 var(--font-heading);
+  color:var(--color-brand-primary);
+  display:block;
+  margin-bottom:32px
+}
+.expert-panel h3 {
+  font-size:32px
+}
+.expert-panel p {
+  font-size:15px;
+  margin-top:8px
+}
+.expert-list {
+  margin-top:32px;
+  padding-top:24px;
+  border-top:1px solid #c9a27e90;
+  font-size:15px;
+  display:grid;
+  gap:16px
+}
+.expert-list b {
+  font-weight:500;
+  color:var(--color-brand-primary);
+  display:block
+}
+.about-copy>p {
+  margin-top:24px
+}
+.about-copy .link {
+  margin-top:24px
+}
+.values {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+  margin-top:64px;
+  padding-top:32px;
+  border-top:1px solid var(--line)
+}
+.values h3 {
+  font-size:25px;
+  margin-bottom:12px
+}
+.values p {
+  font-size:16px
+}
+.reviews {
+  background:var(--color-brand-secondary);
+  color:var(--color-brand-bg);
+  position:relative;
+  overflow:hidden
+}
+.reviews:before {
+  content:'';
+  position:absolute;
+  width:520px;
+  height:520px;
+  border:1px solid #c9a27e33;
+  border-radius:50%;
+  right:-220px;
+  top:-200px;
+  pointer-events:none
+}
+.reviews .kicker {
+  color:#ead5c6
+}
+.reviews .section-head>p {
+  color:#ecdde0
+}
+.review-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px
+}
+.review {
+  padding-top:24px;
+  border-top:1px solid #c9a27e80
+}
+.quote-mark {
+  font:500 68px/.8 var(--font-heading);
+  color:var(--color-brand-accent);
+  display:block;
+  margin:8px 0 16px
+}
+.review blockquote {
+  font-size:17px;
+  line-height:1.8;
+  color:#faf6f2
+}
+.review figcaption {
+  margin-top:24px;
+  color:#f2dbcd;
+  font-weight:500
+}
+.process {
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:112px
+}
+.process-intro>p {
+  margin:24px 0 32px
+}
+.process-photo {
+  margin-top:40px;
+  border-radius:16px;
+  overflow:hidden
+}
+.process-photo img {
+  height:280px;
+  width:100%
+}
+.process-photo figcaption {
+  font-size:12px;
+  padding:8px 0;
+  color:var(--color-brand-muted)
+}
+.timeline {
+  list-style:none;
+  padding:0;
+  margin:8px 0 0
+}
+.timeline li {
+  position:relative;
+  padding:0 0 40px 64px;
+  min-height:150px
+}
+.timeline li:not(:last-child):before {
+  content:'';
+  position:absolute;
+  left:19px;
+  top:43px;
+  bottom:4px;
+  border-left:1px solid var(--color-brand-accent)
+}
+.step {
+  position:absolute;
+  left:0;
+  top:0;
+  width:40px;
+  height:40px;
+  border:1px solid var(--color-brand-accent);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--color-brand-primary);
+  font-size:15px
+}
+.timeline h3 {
+  font-size:27px;
+  margin:3px 0 12px
+}
+.timeline p {
+  font-size:16px
+}
+.guarantee {
+  background:#F1E6DF;
+  border-radius:16px;
+  padding:40px 48px;
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  align-items:center;
+  gap:40px;
+  margin-top:16px;
+  position:relative
+}
+.guarantee:before {
+  content:'';
+  position:absolute;
+  inset:10px;
+  border:1px solid #c9a27e90;
+  border-radius:10px;
+  pointer-events:none
+}
+.percent {
+  font:500 48px/1 var(--font-heading);
+  color:var(--color-brand-primary)
+}
+.guarantee h3 {
+  margin-bottom:10px
+}
+.guarantee p {
+  font-size:16px;
+  max-width:630px
+}
+.faq {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:80px
+}
+.faq details {
+  border-bottom:1px solid var(--line)
+}
+.faq summary {
+  cursor:pointer;
+  list-style:none;
+  padding:22px 32px 22px 0;
+  position:relative;
+  font-size:18px
+}
+.faq summary::-webkit-details-marker {
+  display:none
+}
+.faq summary:after {
+  content:'+';
+  position:absolute;
+  right:0;
+  top:20px;
+  color:var(--color-brand-primary);
+  font-size:24px
+}
+.faq details[open] summary:after {
+  content:'−'
+}
+.faq details p {
+  padding:0 32px 24px 0;
+  font-size:16px
+}
+.newsletter {
+  background:#F1E6DF80;
+  border-block:1px solid var(--line)
+}
+.newsletter-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:96px;
+  align-items:center
+}
+.newsletter p {
+  margin-top:24px
+}
+.book-sign {
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+  color:var(--color-brand-primary);
+  font-size:14px
+}
+.book-icon {
+  width:38px;
+  height:46px;
+  border:1px solid var(--color-brand-accent);
+  box-shadow:5px 5px 0 #e2cabb66;
+  border-radius:2px 7px 7px 2px;
+  display:grid;
+  place-items:center;
+  font:25px var(--font-heading)
+}
+form {
+  display:grid;
+  gap:18px
+}
+label {
+  font-size:15px;
+  color:var(--color-brand-muted);
+  display:grid;
+  gap:6px
+}
+input:not([type=checkbox]),textarea {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+  background:#fff;
+  color:var(--color-brand-text);
+  min-width:0
+}
+textarea {
+  min-height:124px;
+  resize:vertical
+}
+.check {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:14px;
+  line-height:1.5
+}
+.check input {
+  accent-color:var(--color-brand-primary);
+  width:18px;
+  height:18px;
+  margin-top:3px;
+  flex-shrink:0
+}
+.demo-note {
+  font-size:13px!important;
+  line-height:1.55;
+  margin-top:0!important;
+  color:var(--color-brand-muted)
+}
+.status {
+  font-size:14px;
+  margin:0!important;
+  color:var(--color-brand-primary)
+}
+.status:not(:empty) {
+  padding:14px;
+  background:var(--color-brand-surface);
+  border-radius:8px
+}
+.contact {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:96px
+}
+.contact-copy>p {
+  margin-top:24px
+}
+.contact-info {
+  margin-top:32px;
+  display:grid;
+  gap:16px;
+  font-size:17px
+}
+.contact-info a {
+  text-decoration:underline;
+  text-decoration-color:#c9a27e;
+  text-underline-offset:5px;
+  overflow-wrap:anywhere
+}
+.contact-form {
+  padding:32px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:14px 16px 0 #f1e6df80
+}
+.footer {
+  background:var(--color-brand-text);
+  color:var(--color-brand-bg);
+  padding:64px 0 24px
+}
+.footer-top {
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:64px;
+  padding-bottom:48px
+}
+.footer-logo {
+  width:150px;
+  height:76px;
+  object-fit:contain;
+  object-position:left
+}
+.footer p {
+  color:#d7c8c4;
+  font-size:15px;
+  margin-top:16px;
+  max-width:350px
+}
+.footer h3 {
+  font-size:24px;
+  margin-bottom:16px
+}
+.footer a {
+  font-size:15px
+}
+.footer-links {
+  display:grid;
+  gap:8px
+}
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  padding-top:24px;
+  border-top:1px solid #ffffff24;
+  font-size:12px;
+  color:#d7c8c4
+}
+.privacy {
+  max-width:680px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:40px;
+  background:var(--color-brand-bg);
+  color:var(--color-brand-text)
+}
+.privacy::backdrop {
+  background:#2e262680
+}
+.privacy h2 {
+  font-size:32px;
+  margin-bottom:16px
+}
+.privacy .btn {
+  margin-top:24px
+}
+.privacy-trigger {
+  background:none;
+  border:0;
+  color:inherit;
+  font:inherit;
+  text-decoration:underline;
+  cursor:pointer;
+  padding:0;
+  text-align:left
+}
+.enter {
+  animation:enter .85s both
+}
+.hero-copy.enter {
+  animation-delay:.1s
+}
+.hero-art.enter {
+  animation-delay:.3s
+}
+.reveal {
+  transition:opacity .8s,transform .8s
+}
+.js-motion .reveal.pending {
+  opacity:0;
+  transform:translateY(22px)
+}
+.js-motion .reveal.side.pending {
+  transform:translateX(-24px)
+}
+.js-motion .reveal.soft.pending {
+  transform:scale(.975)
+}
+@keyframes enter {
+  from {
+    opacity:0;
+    transform:translateY(18px)
+  }
+  to {
+    opacity:1;
+    transform:none
+  }
+}
+@keyframes breathe {
+  50% {
+    transform:translateY(-8px)
+  }
+}
+@media(max-width:1000px) {
+  .navlinks {
+    gap:20px
+  }
+  .navlinks .btn {
+    padding:14px 20px
+  }
+  .hero-grid {
+    gap:32px
+  }
+  .hero-art {
+    height:490px
+  }
+  .main-photo {
+    height:420px
+  }
+  .detail-photo {
+    left:-8px;
+    height:190px
+  }
+  .about,.process,.newsletter-grid,.contact {
+    gap:48px
+  }
+  .review-grid {
+    gap:24px
+  }
+  .guarantee {
+    grid-template-columns:90px 1fr;
+    gap:24px
+  }
+  .guarantee>.link {
+    grid-column:2
+  }
+  .faq {
+    gap:40px
+  }
+  .hero-note {
+    font-size:13px
+  }
+  .hero-copy .link {
+    font-size:15px
+  }
+}
+@media(max-width:760px) {
+  body {
+    font-size:16px
+  }
+  .wrap {
+    padding:0 20px
+  }
+  .section {
+    padding:64px 0
+  }
+  .nav {
+    min-height:80px
+  }
+  .logo {
+    width:112px;
+    height:58px
+  }
+  .menu {
+    display:block
+  }
+  .navlinks {
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:80px;
+    background:#FAF6F2;
+    box-shadow:0 14px 20px #2e262614;
+    padding:24px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px
+  }
+  .navlinks.open {
+    display:flex
+  }
+  .navlinks a {
+    padding:12px!important
+  }
+  .hero-grid {
+    grid-template-columns:1fr;
+    padding-top:40px;
+    padding-bottom:32px;
+    gap:24px;
+    min-height:0
+  }
+  .hero-copy {
+    padding-bottom:0
+  }
+  .hero-copy>p {
+    margin:24px 0
+  }
+  .hero-actions {
+    gap:18px
+  }
+  .hero-note {
+    margin-top:24px
+  }
+  .hero-art {
+    height:420px;
+    max-width:470px;
+    width:100%;
+    margin:32px auto 8px
+  }
+  .main-photo {
+    height:350px;
+    width:83%
+  }
+  .hero-art:after {
+    inset:-16px 20px 28px 32px
+  }
+  .detail-photo {
+    width:49%;
+    height:168px;
+    left:0;
+    border-width:5px
+  }
+  .photo-label {
+    font-size:11px;
+    bottom:4px;
+    width:42%
+  }
+  .art-line {
+    right:-15px;
+    width:70px;
+    height:70px;
+    top:240px
+  }
+  .trustline {
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:12px 24px;
+    padding:20px 0;
+    font-size:12px
+  }
+  .trustline span:before {
+    font-size:19px;
+    margin-right:6px
+  }
+  .section-head {
+    display:block;
+    margin-bottom:32px
+  }
+  .section-head>p {
+    margin-top:24px
+  }
+  .treatment-grid,.about,.process,.faq,.newsletter-grid,.contact {
+    grid-template-columns:1fr;
+    gap:40px
+  }
+  .treatment {
+    padding:28px
+  }
+  .treatment:last-child {
+    margin:0 0 0 16px
+  }
+  .treatment h3 {
+    font-size:32px
+  }
+  .treatment p {
+    font-size:16px
+  }
+  .price-row {
+    gap:16px;
+    font-size:14px
+  }
+  .expert-panel {
+    margin:16px 0 0 16px;
+    padding:40px 32px
+  }
+  .monogram {
+    font-size:80px
+  }
+  .values {
+    grid-template-columns:1fr;
+    gap:24px;
+    margin-top:40px
+  }
+  .values>div {
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px
+  }
+  .review-grid {
+    grid-template-columns:1fr;
+    gap:40px
+  }
+  .review blockquote {
+    font-size:16px
+  }
+  .review figcaption {
+    margin-top:16px
+  }
+  .process-photo {
+    margin-top:24px
+  }
+  .process-photo img {
+    height:220px
+  }
+  .timeline li {
+    padding-left:56px;
+    padding-bottom:32px
+  }
+  .timeline h3 {
+    font-size:25px
+  }
+  .guarantee {
+    padding:32px;
+    grid-template-columns:1fr;
+    gap:16px;
+    margin-top:24px
+  }
+  .guarantee>.link {
+    grid-column:auto;
+    justify-self:start
+  }
+  .percent {
+    font-size:40px
+  }
+  .faq summary {
+    font-size:16px
+  }
+  .contact-form {
+    padding:24px;
+    box-shadow:8px 10px 0 #f1e6df80
+  }
+  .footer-top {
+    grid-template-columns:1fr;
+    gap:32px
+  }
+  .footer-bottom {
+    flex-direction:column;
+    gap:12px
+  }
+  .kicker {
+    font-size:12px;
+    margin-bottom:20px
+  }
+  .privacy {
+    margin:20px;
+    padding:28px
+  }
+  .concept {
+    font-size:11px
+  }
+  .btn {
+    font-size:13px;
+    padding:16px 24px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto
+  }
+  *,*:before,*:after {
+    animation:none!important;
+    transition:none!important
+  }
+  .js-motion .reveal.pending {
+    opacity:1;
+    transform:none
+  }
+}
+</style></head><body><a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
+<div class="concept">02 / Személyre szabott gondoskodás · <a href="index.html">Koncepciók</a>
+</div>
+<header class="header">
+<div class="wrap nav"><a href="#tartalom" aria-label="Eliza Beauty Salon, főoldal"><img class="logo" src="eliza-alapanyag/logo/logo.svg" alt="Eliza Beauty Salon" width="130" height="65"></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menü <span aria-hidden="true">+</span></button>
+<nav id="navigation" class="navlinks" aria-label="Főmenü"><a href="#tartalom">Főoldal</a><a href="#kezelesek">Kezelések</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a><a href="#kapcsolat" class="btn">Időpontot kérek</a>
+</nav>
+</div>
+</header>
+<main id="tartalom">
+<section class="hero">
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy enter">
+<div class="kicker">A bőrödre hangolva</div>
+<h1>Szakértő figyelem.<br>Személyre szabott<br>bőrfiatalítás.</h1>
+<p>A bőröd egyedi történet. Ismerjük meg együtt, és találjuk meg azt a kezelést, amellyel igazán jól érezheted magad a bőrödben.</p>
+<div class="hero-actions"><a class="btn" href="#kapcsolat">Időpontot kérek <span aria-hidden="true">↗</span></a><a class="link" href="#kezelesek">Megnézem a kezeléseket</a>
+</div>
+<div class="hero-note"><span class="seal" aria-hidden="true">E</span><span>Sipos Eliza mesterkozmetikus<br>Személyes gondoskodás, Budapest</span>
+</div>
+</div>
+<!-- Illusztratív stockfotók, nem Eliza vagy saját szalonfotók. Forrás: Pexels 7446662, 7581078, 6663574. -->
+<div class="hero-art enter"><img class="main-photo" src="https://images.pexels.com/photos/7446662/pexels-photo-7446662.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Arckezelés hangulatát bemutató illusztráció" width="600" height="800" fetchpriority="high"><img class="detail-photo" src="https://images.pexels.com/photos/7581078/pexels-photo-7581078.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Kozmetikai kezelés közeli részlete, illusztráció" width="600" height="440"><span class="art-line" aria-hidden="true"></span>
+<p class="photo-label">Tudatos bőrápolás.<br>Figyelem minden részletre.<br><small>Illusztrációk</small>
+</p>
+</div>
+</div>
+<div class="trustline"><span>Mesterkozmetikusi szakértelem</span><span>Kezelés előtti állapotfelmérés</span><span>Nyugodt, privát környezet</span>
+</div>
+</div>
+</section>
+<section class="section treatments" id="kezelesek">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="kicker">A te bőröd, a te utad</div>
+<h2>Mire van most szüksége<br>a bőrödnek?</h2>
+</div>
+<p>Nem kell előre tudnod a választ. Az első találkozáskor közösen választjuk ki a hozzád illő kezelést.</p>
+</div>
+<div class="treatment-grid">
+<article class="treatment reveal side" id="borfiatalitas"><span class="tag">RUGALMASSÁG · HIDRATÁLÁS · MEGÚJULÁS</span>
+<h3>Bőrfiatalító kezelések</h3>
+<p>Ha a bőröd feszességére, hidratáltságára és természetes ragyogására szeretnél figyelni, a Belico és Mesotica kezelésekkel személyre szabottan segítek.</p>
+<div class="price-row"><span>Belico Skin regeneration · 90 perc</span><strong>18 000 Ft</strong>
+</div>
+<div class="price-row"><span>Belico Hydro energy · 90 perc</span><strong>18 500 Ft</strong>
+</div>
+<div class="price-row"><span>Mesotica arckezelés · 90–120 perc</span><strong>22 500 Ft</strong>
+</div><a class="link" href="#kapcsolat">Bőrfiatalításról érdeklődöm ↗</a>
+</article>
+<article class="treatment reveal soft" id="akne"><span class="tag">TISZTÍTÁS · CÉLZOTT ÁPOLÁS</span>
+<h3>Problémás, aknés bőr</h3>
+<p>Figyelmes bőrápolás és segítség az otthoni rutinhoz. A fiatal, problémás bőr számára is külön kezelési irányt kínálok.</p>
+<div class="price-row"><span>Anti-akné kezelés · 75 perc</span><strong>20 000 Ft</strong>
+</div>
+<div class="price-row"><span>Tini Anti-Akné · 5 alkalom<br><small>14–19 éveseknek</small></span><strong>59 000 Ft</strong>
+</div><a class="link" href="#kapcsolat">Aknékezelésről érdeklődöm ↗</a>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="rolunk">
+<div class="wrap">
+<div class="about">
+<div class="expert-panel reveal side"><span class="monogram" aria-hidden="true">E.</span>
+<h3>Sipos Eliza</h3>
+<p>Mesterkozmetikus, az Eliza Beauty Salon megálmodója</p>
+<div class="expert-list">
+<div><b>2011 óta</b>Saját szalon, személyes figyelem</div>
+<div><b>2018</b>Beauty Academy szakmai tréner és oktató</div>
+<div><b>2019</b>Mesterkozmetikusi cím</div>
+</div>
+</div>
+<div class="about-copy reveal">
+<div class="kicker">Jó kezekben vagy</div>
+<h2>A szakértelem mögött<br>valódi törődés van.</h2>
+<p>Szia, Eliza vagyok, a leendő kozmetikusod! Hiszem, hogy a kozmetika többről szól, mint a szép bőrről: önbizalomról, jó közérzetről és énidőről is.</p>
+<p>Minden kezelés előtt megismerem a bőröd állapotát és a mindennapi szokásaidat. Ezekből áll össze a saját kezelési terved, amelyhez otthon is használható tanácsokat kapsz.</p>
+<p>Folyamatosan fejlesztem a tudásomat, hogy korszerű technológiákkal és gondosan kiválasztott hatóanyagokkal dolgozhassak. Nálam a személyes figyelem a kezelés része.</p><a class="link" href="#folyamat">Így dolgozunk együtt ↗</a>
+</div>
+</div>
+<div class="values">
+<div class="reveal">
+<h3>A bőrödre figyelek</h3>
+<p>Az aktuális állapotából indulunk ki, nem egy előre kiválasztott sablonból.</p>
+</div>
+<div class="reveal soft">
+<h3>Van időd megérkezni</h3>
+<p>Privát, nyugodt környezetben a kezelés ideje csak rólad szól.</p>
+</div>
+<div class="reveal">
+<h3>Otthon is támogatlak</h3>
+<p>Személyre szabott termékajánlások és érthető tanácsok segítik a rutinodat.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section reviews" id="velemenyek">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="kicker">Vendégeim szavaival</div>
+<h2>A bizalom személyes.</h2>
+</div>
+<p>Három történet a kezelésekről,<br>a figyelemről és a visszatérés öröméről.</p>
+</div>
+<div class="review-grid">
+<figure class="review reveal"><span class="quote-mark" aria-hidden="true">„</span>
+<blockquote>Eliza nagyon kedves, csupaszív kozmetikus, a kozmetika csodaszép, tiszta, hangulatos, mindig örömmel járok ide vissza. Legutóbb a 10 alkalmas arcfiatalító kezelést vettem igénybe, és az eredmény magáért beszél, azóta több pozitív visszajelzést is kaptam ismerőseimtől. Csak ajánlani tudom Elizát!</blockquote><figcaption>Magdi</figcaption>
+</figure>
+<figure class="review reveal soft"><span class="quote-mark" aria-hidden="true">„</span>
+<blockquote>Korábbi rossz tapasztalatok miatt sokáig nem mertem kozmetikushoz járni, de ez az itt töltött első alkalmat követően megváltozott. A bőröm minden kezelés után szinte ragyog, remekül érzem magam, és Eliza segítségével sikerült kialakítanom a helyes, bőrtípusomnak megfelelő arcápolási rutint. Szívből ajánlom!</blockquote><figcaption>Fruzsi</figcaption>
+</figure>
+<figure class="review reveal"><span class="quote-mark" aria-hidden="true">„</span>
+<blockquote>Évekig durva aknéval küzdöttem, szinte mindent kipróbáltam, ami a piacon elérhető, de semmi sem hozott tartós javulást. Végül egy barátnőm ajánlására kértem időpontot Elizától, és már az első kezelést követően csodálatos javulást tapasztaltam a bőrproblémámat illetően, mára pedig szinte tökéletes lett a bőröm. Nagyon hálás vagyok a sok segítségért és tanácsért, amit itt kaptam.</blockquote><figcaption>Bogi</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="section" id="folyamat">
+<div class="wrap">
+<div class="process">
+<div class="process-intro reveal side">
+<div class="kicker">Lépésről lépésre</div>
+<h2>A gondoskodás már<br>a beszélgetéssel elkezdődik.</h2>
+<p>Megismerjük a bőrödet, megtervezzük a kezelést, és az otthoni ápoláshoz is kapsz kapaszkodókat.</p><a class="btn" href="#kapcsolat">Időpontot kérek</a>
+<figure class="process-photo"><img loading="lazy" src="https://images.pexels.com/photos/6663574/pexels-photo-6663574.jpeg?auto=compress&cs=tinysrgb&w=1600" width="800" height="500" alt="Arcmasszázs illusztrációja"><figcaption>A kép a kezelések hangulatát illusztrálja.</figcaption>
+</figure>
+</div>
+<ol class="timeline">
+<li class="reveal"><span class="step">1</span>
+<h3>Időpont-egyeztetés</h3>
+<p>Telefonon vagy az űrlapon keresztül jelentkezhetsz. Hétfőtől péntekig, 9:00 és 16:00 között, előre egyeztetett időpontban várlak.</p>
+</li>
+<li class="reveal"><span class="step">2</span>
+<h3>Állapotfelmérés és terv</h3>
+<p>Megismerem a bőröd állapotát, arcápolási szokásaidat és a használt termékeidet. Ezek alapján összeállítom a személyes kezelési tervedet.</p>
+</li>
+<li class="reveal"><span class="step">3</span>
+<h3>A neked választott kezelés</h3>
+<p>A kezelési terv alapján dolgozom. A kezelést relaxáló arcmasszázs egészíti ki, hogy a bőröd mellett te is feltöltődhess.</p>
+</li>
+<li class="reveal"><span class="step">4</span>
+<h3>Tanácsok otthonra</h3>
+<p>Segítek kialakítani a bőrápolási rutinodat. Személyre szabott termékajánlásokkal és praktikus tanácsokkal engedlek utadra.</p>
+</li>
+</ol>
+</div><aside class="guarantee reveal soft">
+<div class="percent">50%</div>
+<div>
+<h3>Elégedettségi garancia</h3>
+<p>5 alkalmas kúrák esetén, ha a bőröd nem mutat javulást, a kezelés árának 50%-át visszatérítem.</p>
+</div><a class="link" href="#kezelesek">Kezelések ↗</a></aside>
+</div>
+</section>
+<section class="section" style="padding-top:0" id="gyik">
+<div class="wrap faq">
+<div class="reveal">
+<div class="kicker">Hogy nyugodtan érkezhess</div>
+<h2>Amire még<br>kíváncsi lehetsz.</h2>
+</div>
+<div>
+<details><summary>Időpont nélkül is érkezhetek?</summary>
+<p>Nem, a kozmetikámban kizárólag előre egyeztetett időpontban fogadok vendégeket.</p>
+</details>
+<details><summary>Honnan tudjam, melyik kezelés való nekem?</summary>
+<p>Az első találkozás alkalmával, a kezelés előtt felmérem a bőröd állapotát, és felvázolom a kezelési tervet.</p>
+</details>
+<details><summary>Kapok segítséget az otthoni rutinomhoz?</summary>
+<p>Igen, természetesen! Az első alkalmat követően elmondom, hogy mire figyelj a mindennapokban, és milyen termékeket használj, hogy a bőröd a lehető legjobb törődést kapja.</p>
+</details>
+<details><summary>Hogyan tudok fizetni?</summary>
+<p>Bankkártyával és készpénzzel is fizethetsz a szalonban.</p>
+</details>
+</div>
+</div>
+</section>
+<section class="section newsletter" id="kisokos">
+<div class="wrap newsletter-grid">
+<div class="reveal side">
+<div class="book-sign"><span class="book-icon" aria-hidden="true">E</span>Ajándék útmutató a mindennapokra</div>
+<h2>A bőrápolás otthon<br>folytatódik.</h2>
+<p>Iratkozz fel a hírlevélre, és ismerd meg az Arcápolási Kisokost: hasznos tippeket és szakértői tanácsokat a tudatos bőrápoláshoz.</p>
+</div>
+<form method="dialog" class="demo-form" data-kind="kisokos"><label for="guide-name">Teljes név<input id="guide-name" name="name" autocomplete="name" required></label><label for="guide-email">E-mail cím<input id="guide-email" name="email" type="email" autocomplete="email" required></label><label class="check"><input type="checkbox" required><span>Hozzájárulok a hírlevél-feliratkozáshoz, és elfogadom az <button type="button" class="privacy-trigger">adatkezelési tájékoztatót</button>.</span></label><button class="btn" type="submit">Kérem az ingyenes kisokost</button>
+<p class="demo-note">Előnézet: a feliratkozás még nem aktív. Nem küldünk és nem tárolunk adatot. A Kisokos később lesz elérhető.</p>
+<p class="status" role="status" aria-live="polite">
+</p>
+</form>
+</div>
+</section>
+<section class="section" id="kapcsolat">
+<div class="wrap contact">
+<div class="contact-copy reveal side">
+<div class="kicker">Várlak szeretettel</div>
+<h2>Kezdjük egy<br>beszélgetéssel.</h2>
+<p>Kérdésed van a kezelésekről, vagy időpontot szeretnél egyeztetni? Keress bizalommal, és segítek megtalálni a számodra legjobb megoldást!</p>
+<div class="contact-info">
+<div>1092 Budapest, Ráday u. 1.</div><a href="tel:+36203449272">+36 20 344 9272</a><a href="mailto:hello.elizabeauty@gmail.com">hello.elizabeauty@gmail.com</a>
+<div>Hétfő–péntek: 9:00–16:00<br><small>Kizárólag előre egyeztetett időpontban.<br>Szombat–vasárnap: zárva.</small>
+</div>
+</div>
+<p class="demo-note" style="margin-top:24px!important">Bemutatóoldal: a telefon és az e-mail a feladathoz megadott fiktív elérhetőség.</p>
+</div>
+<form method="dialog" class="demo-form contact-form" data-kind="idopont">
+<h3>Időpontot kérek</h3><label for="contact-name">Teljes név<input id="contact-name" name="name" autocomplete="name" required></label><label for="contact-email">E-mail cím<input id="contact-email" name="email" type="email" autocomplete="email" required></label><label for="contact-message">Miben segíthetek?<textarea id="contact-message" name="message" required></textarea></label>
+<p class="demo-note">Előnézet: az űrlap nem küld és nem tárol adatot. A végleges oldalon az időpontot személyesen egyeztetjük vissza.</p><button class="btn" type="submit">Időpontkérés elküldése</button><button class="privacy-trigger demo-note" type="button">Adatkezelési tájékoztató</button>
+<p class="status" role="status" aria-live="polite">
+</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<div class="footer-top">
+<div><img class="footer-logo" src="eliza-alapanyag/logo/logo-feher.svg" alt="Eliza Beauty Salon" width="150" height="76">
+<p>Személyre szabott kezelések.<br>Szakértő kezek. Valódi figyelem.</p>
+</div>
+<div>
+<h3>Találj rá a saját utadra</h3>
+<div class="footer-links"><a href="#kezelesek">Kezelések</a><a href="#rolunk">Rólunk</a><a href="#velemenyek">Vendégvélemények</a><a href="#kapcsolat">Kapcsolat</a>
+</div>
+</div>
+<div>
+<h3>Várlak Budapesten</h3>
+<p>1092 Budapest, Ráday u. 1.<br>Hétfő–péntek: 9:00–16:00<br>Szombat–vasárnap: zárva.<br>Előre egyeztetett időpontban.</p>
+</div>
+</div>
+<div class="footer-bottom"><span>© Eliza Beauty Salon · Minden jog fenntartva!</span><button class="privacy-trigger" type="button">Adatkezelési tájékoztató</button><a href="index.html">Vissza a koncepciókhoz ↗</a>
+</div>
+</div>
+</footer>
+<dialog class="privacy" id="privacy">
+<h2>Adatkezelési tájékoztató</h2>
+<p>Ez egy látványterv. Az űrlapok nem továbbítanak és nem tárolnak adatokat. A végleges adatkezelési tájékoztató az éles működés előtt kerül ide; jelenleg nincs aktív időpontkérés vagy hírlevél-feliratkozás.</p><button class="btn" id="close-privacy" type="button">Bezárom</button>
+</dialog>
+<script>
+const menuButton = document.querySelector('.menu');
+const navigation = document.querySelector('.navlinks');
+
+function closeMenu() {
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.querySelector('span').textContent = '+';
+}
+
+menuButton.addEventListener('click', () => {
+  const open = navigation.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.querySelector('span').textContent = open ? '−' : '+';
+});
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navigation.classList.contains('open')) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+
+const header = document.querySelector('.header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 30), { passive: true });
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-motion');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('pending');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    element.classList.add('pending');
+    observer.observe(element);
+  });
+}
+
+document.querySelectorAll('.demo-form').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    form.querySelector('.status').textContent = form.dataset.kind === 'kisokos'
+      ? 'A mezők megfelelően vannak kitöltve. A Kisokos később válik elérhetővé.'
+      : 'A mezők megfelelően vannak kitöltve. Ez az időpontkérő űrlap előnézete.';
+  });
+});
+
+const privacyDialog = document.getElementById('privacy');
+document.querySelectorAll('.privacy-trigger').forEach(button => {
+  button.addEventListener('click', () => privacyDialog.showModal());
+});
+document.getElementById('close-privacy').addEventListener('click', () => privacyDialog.close());
+privacyDialog.addEventListener('click', event => {
+  if (event.target !== privacyDialog) return;
+  const bounds = privacyDialog.getBoundingClientRect();
+  const outside = event.clientX < bounds.left || event.clientX > bounds.right
+    || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  if (outside) privacyDialog.close();
+});
+</script>
+</body>
+</html>

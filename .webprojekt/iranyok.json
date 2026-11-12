@@ -1,0 +1,116 @@
+{
+  "directions": [
+    {
+      "id": 1,
+      "slug": "a-privat-szalon",
+      "name": "A privát szalon",
+      "description": "Széles kezelési fotó, rajta árnyékos, áttetsző krémpanel finom homokarany kerettel. A kép aljára ráúszik a két kezelési irány, alatta tágas, váltakozó kép–szöveg szakaszok és különálló, enyhén megemelt vélemények következnek.",
+      "rationale": "A nyugalmat, a személyes figyelmet és a szalonban töltött énidőt emeli ki.",
+      "contrast_axes": {
+        "density": "spacious",
+        "typography": "large light serif headlines",
+        "hero": "wide treatment photo with translucent inset",
+        "visual_metaphor": "private salon",
+        "rhythm": "alternating photo and copy",
+        "shape": "fine gold frame",
+        "shadow": "soft floating surfaces",
+        "proof": "separate elevated testimonial panels"
+      },
+      "palette": {
+        "primary": "#8E4A5A",
+        "secondary": "#6E3644",
+        "accent": "#C9A27E",
+        "bg": "#FAF6F2",
+        "surface": "#F1E6DF",
+        "text": "#2E2626",
+        "muted": "#6B5F5C"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Cormorant Garamond",
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Jost",
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "szemelyre-szabott-gondoskodas",
+      "name": "Személyre szabott gondoskodás",
+      "description": "Aszimmetrikus nyitó szakasz címmel és időpontkéréssel balra, két egymásra rétegzett fotóval jobbra. Eltolt púderfelületek, vékony kontúrok és irányított árnyékok. A rendezett tartalmi blokkokban a kezelési folyamat függőleges vonal mentén halad.",
+      "rationale": "Eliza szakértelmét és a személyre szabott kezelési folyamatot teszi kézzelfoghatóvá.",
+      "contrast_axes": {
+        "density": "balanced",
+        "typography": "strong serif headline and compact supporting type",
+        "hero": "asymmetric split with staggered photos",
+        "visual_metaphor": "cosmetologist studio",
+        "rhythm": "structured modules and vertical timeline",
+        "shape": "offset outline",
+        "shadow": "directional shadows",
+        "proof": "expertise and reviews"
+      },
+      "palette": {
+        "primary": "#8E4A5A",
+        "secondary": "#6E3644",
+        "accent": "#C9A27E",
+        "bg": "#FAF6F2",
+        "surface": "#F1E6DF",
+        "text": "#2E2626",
+        "muted": "#6B5F5C"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Cormorant Garamond",
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Jost",
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "termeszetes-harmonia",
+      "name": "Természetes harmónia",
+      "description": "Középre rendezett nyitó szakasz és széles fotókompozíció finom papírtextúrával, halvány ívekkel, egymásra fedő áttetsző púderformákkal és meleg, szórt árnyékkal. Széles és keskeny szakaszok váltakoznak, a teljes vélemények egymás alatt olvashatók.",
+      "rationale": "A természetes hatóanyagokat, a gondoskodást és a közvetlen márkahangot helyezi előtérbe.",
+      "contrast_axes": {
+        "density": "alternating wide and intimate",
+        "typography": "centered serif with narrow prose",
+        "hero": "centered headline above wide photos",
+        "visual_metaphor": "organic",
+        "rhythm": "wide photos and narrow reading column",
+        "shape": "large soft arcs",
+        "shadow": "warm diffuse shadows",
+        "proof": "stacked editorial quotes"
+      },
+      "palette": {
+        "primary": "#8E4A5A",
+        "secondary": "#6E3644",
+        "accent": "#C9A27E",
+        "bg": "#FAF6F2",
+        "surface": "#F1E6DF",
+        "text": "#2E2626",
+        "muted": "#6B5F5C"
+      },
+      "fonts": {
+        "heading": {
+          "family": "Cormorant Garamond",
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Jost",
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap"
+      }
+    }
+  ],
+  "total": 3
+}
