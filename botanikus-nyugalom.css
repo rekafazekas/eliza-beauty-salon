@@ -12,10 +12,12 @@
   --color-brand-surface: #efdcd7;
   --color-brand-primary: #8a4658;
   --line: #dcc3bc;
+  --hero-edge: #f0d8d2;
+  --hero-outline: #9a536a91;
 }
-.botanical .header { background: #fff6f0c7; }
 .botanical .hero {
-  background: radial-gradient(ellipse at 50% 46%, #fff9f3 12%, #f0d8d2 80%);
+  background: linear-gradient(var(--hero-edge), transparent 96px),
+    radial-gradient(ellipse at 50% 46%, #fff9f3 12%, var(--hero-edge) 80%);
   padding-bottom: 25px;
   border-radius: 0 0 48% 45% / 0 0 6% 5%;
 }
@@ -40,7 +42,7 @@
   box-shadow: 0 31px 62px #713b485c;
 }
 .botanical .hero-photo::before { background: #bd778e33; }
-.botanical .hero-photo::after { border-color: #9a536a91; }
+.botanical .hero-photo::after { border-color: var(--hero-outline); }
 .botanical .leaf-note {
   display: flex;
   flex-direction: column;
@@ -57,19 +59,6 @@
 .botanical .center .section-icon { margin-inline: auto; }
 .botanical .guarantee .section-icon { color: var(--color-brand-bg); }
 
-.botanical :is(.intro, .about, .faq) { position: relative; }
-.botanical :is(.intro, .about, .faq)::after {
-  content: "";
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  width: 72px;
-  height: 22px;
-  transform: translateX(-50%);
-  opacity: .55;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 72 22%27 fill=%27none%27 stroke=%27%238a4658%27 stroke-width=%271.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 15c16 0 24 3 35 0S55 8 68 8M38 15c-9 0-14-4-16-9 8 0 13 3 16 9Zm9-3c3-7 8-10 15-10-3 6-8 9-15 10Z%27/%3E%3C/svg%3E") center / contain no-repeat;
-}
 .botanical .botanical-border .botanical-branch {
   position: absolute;
   width: min(23vw, 280px);
@@ -80,7 +69,28 @@
   transform: rotate(115deg);
 }
 .botanical .guarantee .botanical-border .botanical-branch { color: #ffd2de; }
-.botanical .treatment img { box-shadow: 0 18px 38px #703e4d45; }
+.photo-frame {
+  --photo-radius: 48% 48% 20px 20px / 39% 39% 20px 20px;
+  position: relative;
+  isolation: isolate;
+  padding: 0 8px 8px 0;
+}
+.treatment:nth-child(2) .photo-frame {
+  --photo-radius: 42% 48% 20px 20px / 29% 42% 20px 20px;
+}
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px 0 0 8px;
+  border: 1px solid var(--hero-outline);
+  border-radius: var(--photo-radius);
+  pointer-events: none;
+}
+.photo-frame img {
+  border-radius: var(--photo-radius);
+  box-shadow: 0 18px 36px #713b4838;
+}
 .botanical .treatment h3 {
   display: flex;
   align-items: center;
@@ -92,18 +102,6 @@
   box-shadow: 0 9px 20px #74424f36;
   position: relative;
 }
-.botanical .step-number span {
-  position: absolute;
-  top: -7px;
-  right: -8px;
-  border-radius: 50%;
-  background: var(--color-brand-primary);
-  color: white;
-  font: 500 13px/24px var(--font-body);
-  width: 24px;
-  text-align: center;
-}
-.botanical .newsletter { box-shadow: 0 25px 48px #733e4c41; }
 
 @media (max-width: 680px) {
   .botanical-canopy .botanical-branch { opacity: .24; }
@@ -111,4 +109,69 @@
   .botanical-canopy .botanical-branch:last-child { top: 175px; right: -58px; }
   .botanical .step-number { position: absolute; }
   .botanical .leaf-note .design-icon { width: 17px; height: 17px; }
+}
+
+.botanical :is(.about, .reviews, .faq) { position: relative; }
+.section-decoration { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.section-decoration .botanical-branch {
+  position: absolute;
+  width: clamp(104px, 19vw, 248px);
+  color: var(--color-brand-primary);
+  opacity: .2;
+}
+.branch-upper .botanical-branch { top: -30px; left: -32px; transform: rotate(92deg); }
+.branch-lower .botanical-branch { bottom: -44px; left: -34px; transform: rotate(18deg); }
+.arc-lower::after {
+  content: "";
+  position: absolute;
+  width: clamp(240px, 43vw, 580px);
+  aspect-ratio: 1.2;
+  right: -12%;
+  bottom: -120px;
+  border: 1px solid var(--color-brand-primary);
+  border-radius: 50%;
+  opacity: .17;
+  transform: rotate(-24deg);
+}
+
+@media (max-width: 680px) {
+  .section-decoration .botanical-branch { opacity: .15; }
+  .arc-lower::after { right: -110px; bottom: -120px; opacity: .13; }
+}
+
+.newsletter-surround {
+  position: relative;
+  padding-block: clamp(28px, 5vw, 64px);
+}
+.botanical .newsletter {
+  background: rgb(239 220 215 / 68%);
+  box-shadow: 0 25px 48px #733e4c41;
+  border: 1px solid #fff8;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.botanical :is(#folyamat, #kapcsolat, .footer) { position: relative; isolation: isolate; }
+.botanical :is(.branch-process, .branch-contact, .branch-footer) { z-index: -1; border-radius: inherit; }
+.branch-process .botanical-branch {
+  top: 12px;
+  right: -40px;
+  width: clamp(108px, 18vw, 240px);
+  opacity: .16;
+  transform: rotate(-100deg);
+}
+.branch-contact .botanical-branch {
+  bottom: -64px;
+  left: -38px;
+  width: clamp(108px, 21vw, 290px);
+  opacity: .13;
+  transform: rotate(27deg);
+}
+.branch-footer .botanical-branch {
+  top: 4px;
+  right: -30px;
+  width: clamp(102px, 17vw, 220px);
+  color: #edc5c8;
+  opacity: .23;
+  transform: rotate(-44deg);
 }
