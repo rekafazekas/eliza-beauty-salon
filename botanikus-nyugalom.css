@@ -13,7 +13,7 @@
   --color-brand-primary: #8a4658;
   --line: #dcc3bc;
 }
-.botanical .header { background: #fff6f0ed; }
+.botanical .header { background: #fff6f0c7; }
 .botanical .hero {
   background: radial-gradient(ellipse at 50% 46%, #fff9f3 12%, #f0d8d2 80%);
   padding-bottom: 25px;
@@ -39,7 +39,7 @@
   border-radius: 48% 44% 42% 39% / 54% 46% 55% 42%;
   box-shadow: 0 31px 62px #713b485c;
 }
-.botanical .hero-photo::before { background: #bd778e45; }
+.botanical .hero-photo::before { background: #bd778e33; }
 .botanical .hero-photo::after { border-color: #9a536a91; }
 .botanical .leaf-note {
   display: flex;
