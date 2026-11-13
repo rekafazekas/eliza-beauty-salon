@@ -31,9 +31,11 @@
 .small{font-size:14px;line-height:1.5}
 .skip{position:fixed;top:-80px;left:20px;z-index:100;background:white;padding:12px}
 .skip:focus{top:12px}
-.header{position:sticky;top:0;z-index:20;background:var(--hero-edge);transition:background-color .4s,box-shadow .4s}
-.header.scrolled{background:rgb(255 246 240 / 35%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px -7px #4833222c}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:102px;gap:32px}
+.header{--nav-height:102px;--nav-compact-height:76px;position:sticky;top:0;z-index:20;background:var(--hero-edge);margin-bottom:0;transition:background-color .4s,box-shadow .4s,margin-bottom .3s ease}
+/* Preserve the header's space in the page as the visible bar shrinks. */
+.header.scrolled{background:rgb(255 246 240 / 35%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px -7px #4833222c;margin-bottom:calc(var(--nav-height) - var(--nav-compact-height))}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav-height);gap:32px;transition:min-height .3s ease}
+.header.scrolled .nav{min-height:var(--nav-compact-height)}
 .logo{width:130px}
 .navlinks{display:flex;align-items:center;gap:32px;font-size:15px}
 .navlinks a:not(.btn){padding:12px 0}
@@ -43,7 +45,6 @@
 .menu-close-icon,.menu[aria-expanded="true"] .menu-open-icon{display:none}
 .menu[aria-expanded="true"] .menu-close-icon{display:inline}
 .hero{padding:66px 0 0;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:710px;height:550px;border:1px solid #c9a27e40;border-radius:50%;right:-510px;top:20px;transform:rotate(-25deg);pointer-events:none}
 .hero-copy{max-width:760px;margin:auto;text-align:center;padding:0 20px;position:relative}
 .hero-copy h1{max-width:700px;margin:auto}
 .hero-copy p{max-width:560px;margin:24px auto 30px}
@@ -159,7 +160,7 @@
 @media(max-width:680px){body{font-size:16px}
 .wrap{width:calc(100% - 40px)}
 .section{padding:64px 0}
-.nav{min-height:86px}
+.header{--nav-height:86px;--nav-compact-height:68px}
 .logo{width:110px}
 .menu{display:grid;place-items:center}
 .navlinks{position:absolute;top:100%;left:0;right:0;background:#faf6f2;box-shadow:0 20px 24px #48332214;padding:20px;gap:8px;align-items:stretch;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
@@ -212,27 +213,121 @@
 </head>
 <body class="botanical">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-<symbol id="botanical-sprig" viewBox="0 0 230 300">
-<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-<path stroke-width="1.35" d="M27 297C41 265 58 236 82 212c25-26 49-51 72-83 19-27 33-56 41-89"/>
-<g stroke-width="1.15">
-<path d="M57 242C31 233 24 206 20 180c-4-26-9-44-18-61 31 16 47 37 53 61 5 19 1 39 2 62Z"/>
-<path d="M82 212c20-34 48-44 76-48 23-3 46-4 69-20-13 30-36 45-65 50-28 4-57 3-80 18Z"/>
-<path d="M111 181c-25-17-31-47-31-75 0-23-3-41-12-58 26 15 39 39 42 63 4 23-1 48 1 70Z"/>
-<path d="M144 141c9-30 26-49 48-60 13-6 24-11 36-21-4 22-17 41-35 52-16 10-35 14-49 29Z"/>
-<path d="M169 106c-20-18-19-44-13-64 4-15 6-25 4-39 16 15 21 32 18 50-2 16-9 34-9 53Z"/>
-<path d="M195 40c1-15 10-26 26-35-4 15-13 27-26 35Z"/>
+<defs>
+<g id="clematis-leaf">
+<path d="M0 0C17-8 13-37 34-49C59-66 78-53 97-58Q114-61 127-75C115-57 118-44 103-34C88-24 90-11 72-6C46 5 27-10 0 0Z M0 0C45-12 64-50 123-71"/>
+<path stroke-width=".68" d="M21-9Q25-23 24-35 M30-15Q40-35 38-50 M45-26Q55-43 57-57 M61-39Q69-45 77-56 M77-49Q90-55 95-58 M28-13Q40-11 54-4 M40-22Q58-18 70-6 M54-34Q72-26 91-18 M69-44Q86-36 104-36 M85-54Q98-49 113-49 M102-62Q109-58 118-59"/>
+<path stroke-width=".47" d="M27-22Q30-33 35-40 M36-30Q34-37 34-44 M45-34Q49-45 50-53 M53-40Q59-49 65-56 M71-47Q78-52 85-55 M41-11Q46-7 47-5 M48-17Q62-13 64-9 M59-25Q69-22 80-11 M67-28Q81-27 87-22 M77-36Q92-35 97-30 M91-45Q102-43 109-43"/>
 </g>
-<g stroke-width=".78" opacity=".78">
-<path d="M57 242C36 205 41 157 2 119m55 123C24 198 31 157 2 119m55 123C47 197 44 156 2 119"/>
-<path d="M82 212c43-35 94-14 145-68M82 212c43-23 108-18 145-68M82 212c40-43 101-24 145-68"/>
-<path d="M111 181C90 138 107 89 68 48m43 133C83 133 96 87 68 48m43 133C100 136 111 89 68 48"/>
-<path d="M144 141c18-28 54-39 84-81m-84 81c27-26 61-41 84-81m-84 81c15-37 51-47 84-81"/>
-<path d="M169 106c-11-33 4-62-9-103m9 103c-18-34 1-64-9-103m9 103c-2-33 14-64-9-103"/>
-<path d="M195 40c7-15 15-25 26-35"/>
+<g id="clematis-bud">
+<path d="M0 0C-15-4-27-19-24-36C-21-54-1-64 8-81C8-72 12-70 16-77C10-62 20-49 18-34C17-14 9-2 0 0Z M0 0C-16-8-23-5-29-23Q-31-33-38-39C-24-37-16-20-9-13 M0 0C13 0 21-7 25-18Q17-11 11-13"/>
+<path stroke-width=".64" d="M-3-3C-17-22-11-46 7-77 M0-3C-3-25 8-51 8-77 M4-3C8-16 16-38 11-63 M-8-6C-26-22-20-47-2-63 M-10-4Q-24-13-31-33 M1-2Q12-4 21-13 M-5-4C-12-31 0-53 5-67 M8-7Q21-28 16-42"/>
 </g>
+<g id="clematis-petal">
+<path d="M-10-12C-24-23-34-34-29-50C-25-63-43-68-35-85C-30-98-14-90-13-106C-12-125 5-133 14-122C2-126-5-111 4-102C15-90 31-92 31-77C31-62 45-61 37-45C30-32 16-33 10-13"/>
+<path stroke-width=".64" d="M-8-13C-22-27-31-41-24-53C-19-64-39-74-31-87C-25-96-13-92-11-106C-9-118 0-124 10-123 M-5-15C-15-34-24-42-18-55C-13-67-31-77-25-88C-20-95-11-97-10-109 M-2-15C-7-37-17-47-11-61C-7-71-23-83-17-92C-13-98-10-103-9-113 M1-15C3-39-9-53-5-67C-1-79-13-86-10-101 M4-16C11-39-2-51 2-65C6-81-7-90-7-103 M7-16C18-38 5-51 10-68C15-86-3-90-4-104 M9-17C21-35 15-49 19-64C23-79 9-92 2-97 M12-19C22-35 27-45 28-57C30-67 25-77 18-83 M17-25C25-34 34-39 36-51C37-59 31-62 29-70"/>
+</g>
+<g id="clematis-stamens">
+<path stroke-width=".63" d="M1.1 0.0Q6.8 1.5 11.0 0.0q1.4 0.8 1.2 0.0q-1.5 1.3 -1.2 0.0"/>
+<path stroke-width=".63" d="M-2.1 1.9Q-15.4 8.8 -20.6 18.9q-4.0 1.0 -2.3 2.1q0.6 -5.1 2.3 -2.1"/>
+<path stroke-width=".63" d="M0.2 -2.2Q4.3 -13.3 1.9 -21.9q1.8 -2.7 0.2 -2.4q2.4 3.3 -0.2 2.4"/>
+<path stroke-width=".63" d="M1.0 1.3Q4.3 9.2 9.7 12.7q0.4 2.3 1.1 1.4q-2.9 -0.6 -1.1 -1.4"/>
+<path stroke-width=".63" d="M-3.2 -0.6Q-19.3 -8.1 -32.5 -5.7q-3.8 -3.0 -3.6 -0.6q5.2 -3.1 3.6 0.6"/>
+<path stroke-width=".63" d="M2.3 -1.4Q16.2 -5.8 22.8 -14.5q4.0 -0.3 2.5 -1.6q-1.5 4.8 -2.5 1.6"/>
+<path stroke-width=".63" d="M-0.5 2.0Q-6.2 11.8 -5.5 20.3q-2.1 2.3 -0.6 2.2q-1.7 -3.5 0.6 -2.2"/>
+<path stroke-width=".63" d="M-0.7 -1.3Q-2.4 -9.2 -6.9 -13.3q0.0 -2.2 -0.8 -1.5q2.6 1.0 0.8 1.5"/>
+<path stroke-width=".63" d="M3.0 1.1Q17.1 11.0 30.1 11.0q3.1 3.5 3.3 1.2q-5.5 2.1 -3.3 -1.2"/>
+<path stroke-width=".63" d="M-2.4 1.0Q-16.3 2.8 -24.0 9.9q-3.8 -0.4 -2.6 1.1q2.2 -4.3 2.6 -1.1"/>
+<path stroke-width=".63" d="M0.8 -1.8Q7.8 -10.0 8.5 -18.1q2.4 -1.8 0.9 -2.0q1.0 3.6 -0.9 2.0"/>
+<path stroke-width=".63" d="M0.4 1.3Q0.7 8.9 4.2 13.4q-0.4 2.0 0.5 1.5q-2.2 -1.4 -0.5 -1.5"/>
+<path stroke-width=".63" d="M-2.7 -1.6Q-14.5 -13.4 -26.8 -15.5q-2.4 -3.9 -3.0 -1.7q5.6 -1.0 3.0 1.7"/>
+<path stroke-width=".63" d="M2.4 -0.5Q15.9 0.1 24.4 -5.4q3.5 1.0 2.7 -0.6q-2.8 3.7 -2.7 0.6"/>
+<path stroke-width=".63" d="M-1.1 1.6Q-9.0 8.1 -10.9 15.5q-2.5 1.3 -1.2 1.7q-0.3 -3.5 1.2 -1.7"/>
+<path stroke-width=".63" d="M-0.2 -1.3Q0.8 -8.2 -1.7 -12.9q0.7 -1.8 -0.2 -1.4q1.8 1.6 0.2 1.4"/>
+<path stroke-width=".63" d="M2.3 1.9Q11.5 15.2 22.9 19.3q1.6 4.1 2.5 2.1q-5.5 0.0 -2.5 -2.1"/>
+<path stroke-width=".63" d="M-2.4 0.1Q-15.0 -2.7 -24.0 1.0q-3.2 -1.5 -2.6 0.1q3.2 -3.0 2.6 -0.1"/>
+<path stroke-width=".63" d="M1.3 -1.3Q9.7 -6.1 12.8 -12.7q2.5 -0.8 1.4 -1.4q-0.3 3.3 -1.4 1.4"/>
+<path stroke-width=".63" d="M-0.1 1.2Q-2.0 7.4 -0.6 12.0q-0.9 1.5 -0.1 1.3q-1.4 -1.7 0.1 -1.3"/>
+<path stroke-width=".63" d="M-1.9 -2.2Q-8.4 -16.4 -18.6 -22.3q-0.9 -4.2 -2.0 -2.4q5.3 0.9 2.0 2.4"/>
+<path stroke-width=".63" d="M2.3 0.3Q13.7 5.1 22.8 3.1q2.7 2.0 2.5 0.3q-3.6 2.3 -2.5 -0.3"/>
+<path stroke-width=".63" d="M-1.4 1.0Q-10.0 4.1 -14.0 9.7q-2.5 0.3 -1.5 1.1q0.8 -3.0 1.5 -1.1"/>
+<path stroke-width=".63" d="M0.2 -1.1Q3.0 -6.3 2.4 -10.7q1.1 -1.2 0.3 -1.2q0.9 1.8 -0.3 1.2"/>
+<path stroke-width=".63" d="M1.4 2.4Q5.2 17.0 13.9 24.3q0.1 4.1 1.5 2.7q-4.9 -1.7 -1.5 -2.7"/>
+<path stroke-width=".63" d="M-2.1 -0.7Q-12.1 -7.1 -21.0 -6.7q-2.3 -2.3 -2.3 -0.7q3.7 -1.6 2.3 0.7"/>
+<path stroke-width=".63" d="M1.5 -0.7Q9.9 -2.1 14.5 -6.7q2.4 0.1 1.6 -0.7q-1.2 2.7 -1.6 0.7"/>
+<path stroke-width=".63" d="M-1.3 3.0Q-12.2 17.1 -12.7 30.4q-3.8 3.1 -1.4 3.3q-1.9 -5.8 1.4 -3.3"/>
+<path stroke-width=".63" d="M-0.9 -2.5Q-2.1 -17.0 -9.1 -25.4q0.6 -3.9 -1.0 -2.8q4.3 2.5 1.0 2.8"/>
+<path stroke-width=".63" d="M1.9 1.0Q10.2 8.7 18.6 9.8q1.7 2.6 2.0 1.1q-3.8 0.9 -2.0 -1.1"/>
+<path stroke-width=".63" d="M-1.5 0.4Q-9.5 0.3 -14.5 3.8q-2.2 -0.5 -1.6 0.4q1.6 -2.3 1.6 -0.4"/>
+<path stroke-width=".63" d="M1.7 -2.7Q14.5 -14.3 17.3 -26.9q4.1 -2.3 1.9 -3.0q0.8 5.8 -1.9 3.0"/>
+<path stroke-width=".63" d="M0.4 2.6Q-0.9 16.5 4.4 25.6q-1.2 3.6 0.5 2.8q-3.7 -3.1 -0.5 -2.8"/>
+<path stroke-width=".63" d="M-1.6 -1.2Q-8.1 -9.8 -15.8 -12.2q-1.2 -2.7 -1.7 -1.3q3.7 -0.2 1.7 1.3"/>
+<path stroke-width=".63" d="M1.4 -0.1Q8.8 1.2 14.0 -1.2q1.9 0.8 1.5 -0.1q-1.8 1.8 -1.5 0.1"/>
+<path stroke-width=".63" d="M-2.1 2.3Q-16.2 11.2 -21.1 22.8q-4.3 1.5 -2.3 2.5q0.2 -5.7 2.3 -2.5"/>
+<path stroke-width=".63" d="M0.0 -2.5Q3.6 -15.5 0.1 -25.0q1.8 -3.2 0.0 -2.7q3.0 3.5 -0.0 2.7"/>
+<path stroke-width=".63" d="M1.3 1.4Q5.9 10.5 12.8 14.1q0.7 2.7 1.4 1.5q-3.5 -0.4 -1.4 -1.5"/>
+<path stroke-width=".63" d="M-1.3 -0.1Q-7.9 -2.6 -12.9 -1.2q-1.6 -1.1 -1.4 -0.1q2.0 -1.4 1.4 0.1"/>
+</g>
+<g id="clematis-bloom">
+<use href="#clematis-petal" transform="rotate(-9) scale(1 1)"/>
+<use href="#clematis-petal" transform="rotate(51) scale(0.9 0.87)"/>
+<use href="#clematis-petal" transform="rotate(111) scale(1 0.89)"/>
+<use href="#clematis-petal" transform="rotate(173) scale(0.82 0.93)"/>
+<use href="#clematis-petal" transform="rotate(232) scale(0.94 0.85)"/>
+<use href="#clematis-petal" transform="rotate(292) scale(0.89 0.98)"/>
+<use href="#clematis-stamens" transform="rotate(4)"/>
+</g>
+<g id="clematis-half">
+<path d="M0 0C-26-8-35-21-39-44C-43-64-59-70-64-92C-49-82-28-86-16-75C-9-90 2-94 5-112C17-98 13-83 25-70C35-82 51-77 66-90C64-68 49-62 46-45C40-18 18-6 0 0Z"/>
+<path d="M0 0C-16-17-9-35-14-53C-20-72-1-92 5-110 M0 0C14-20 12-34 22-53C27-63 26-67 25-70 M-1-1C-12-10-22-17-26-33C-32-55-48-69-61-88 M2-2C31-15 28-49 63-86"/>
+<path stroke-width=".65" d="M-5-4C-25-17-30-26-34-43C-38-64-49-70-58-83 M-4-5C-18-18-17-39-25-55C-31-67-43-78-56-85 M-3-5C-13-23-14-44-21-59C-28-72-39-73-47-79 M-1-5C-11-25-5-37-10-55C-14-71 1-92 4-103 M0-5C0-28-2-42 0-58C2-76 8-90 7-100 M1-5C7-27 4-44 11-60C18-77 11-85 10-91 M6-5C20-18 19-38 30-56C39-69 48-69 59-80 M9-6C28-16 30-38 37-48C46-60 51-62 58-75 M14-8C34-20 35-35 42-47"/>
+</g>
+<symbol id="clematis-open" viewBox="0 0 360 320">
+<g fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 312C38 265 95 251 136 215C160 194 159 166 170 145 M18 312C42 269 99 255 139 217C163 195 163 170 172 146 M80 257Q96 224 80 203 M137 215Q169 201 199 211"/>
+<use href="#clematis-leaf" transform="translate(80 203) rotate(-109) scale(.69 .77)"/>
+<use href="#clematis-leaf" transform="translate(199 211) rotate(42) scale(.91 .94)"/>
+<use href="#clematis-bloom" transform="translate(188 128) rotate(16) scale(1.08 .88)"/>
 </g>
 </symbol>
+<symbol id="clematis-buds" viewBox="0 0 360 320">
+<g fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 294C68 265 120 269 174 228C227 187 238 137 263 100 M13 294C69 269 124 272 177 230C231 189 241 138 265 100 M128 253C166 222 148 175 154 150 M181 223Q214 217 241 232 M69 276Q90 255 81 240"/>
+<use href="#clematis-bud" transform="translate(264 101) rotate(22) scale(1.03)"/>
+<use href="#clematis-bud" transform="translate(155 151) rotate(-28) scale(.69)"/>
+<use href="#clematis-leaf" transform="translate(241 232) rotate(32) scale(.79 .85)"/>
+<use href="#clematis-leaf" transform="translate(81 240) rotate(-103) scale(.65 .74)"/>
+<use href="#clematis-leaf" transform="translate(211 191) rotate(-7) scale(.91 .84)"/>
+</g>
+</symbol>
+<symbol id="clematis-vine" viewBox="0 0 360 320">
+<g fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 296C53 271 94 263 123 225C150 192 175 175 225 158C253 148 278 131 278 111C279 95 258 89 255 105C253 113 261 117 266 112 M8 296C56 275 99 266 125 227C149 194 177 178 226 160C253 150 279 133 279 111 M68 270Q91 237 89 211 M125 225Q156 219 174 226 M181 177Q198 147 193 122 M230 158Q258 156 272 163"/>
+<use href="#clematis-leaf" transform="translate(89 211) rotate(-106) scale(.76 .83)"/>
+<use href="#clematis-leaf" transform="translate(174 226) rotate(46) scale(1.07 .86)"/>
+<use href="#clematis-leaf" transform="translate(193 122) rotate(-65) scale(.82 .94)"/>
+<use href="#clematis-leaf" transform="translate(272 163) rotate(13) scale(.65 .69)"/>
+</g>
+</symbol>
+<symbol id="clematis-side" viewBox="0 0 360 320">
+<g fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 308C68 263 131 273 179 226C202 204 221 163 223 132 M14 308C70 268 134 277 182 229C205 205 224 163 225 132 M96 267Q131 230 117 187 M173 231Q211 233 229 248 M202 197C226 193 258 184 275 166"/>
+<use href="#clematis-half" transform="translate(224 133) rotate(26) scale(1.03)"/>
+<use href="#clematis-bud" transform="translate(118 188) rotate(-24) scale(.69)"/>
+<use href="#clematis-leaf" transform="translate(229 248) rotate(40) scale(.85 .94)"/>
+<use href="#clematis-leaf" transform="translate(275 166) rotate(-4) scale(.63 .7)"/>
+</g>
+</symbol>
+<symbol id="clematis-tendril" viewBox="0 0 360 320">
+<g fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+<path d="M17 283C80 268 93 220 149 206C191 196 218 198 246 165C274 131 256 107 242 113C231 116 231 132 241 134 M17 283C80 272 96 223 150 208C192 198 219 201 248 166C277 131 257 106 242 113 M86 246Q112 209 109 182 M150 207Q179 215 191 236 M196 194Q215 171 211 150 M246 166Q269 168 287 157"/>
+<use href="#clematis-leaf" transform="translate(109 182) rotate(-84) scale(.91 .81)"/>
+<use href="#clematis-leaf" transform="translate(191 236) rotate(61) scale(.85 .78)"/>
+<use href="#clematis-leaf" transform="translate(211 150) rotate(-79) scale(.68 .72)"/>
+<use href="#clematis-leaf" transform="translate(287 157) rotate(-3) scale(.54 .54)"/>
+</g>
+</symbol>
+</defs>
 </svg>
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 <header class="header">
@@ -255,7 +350,7 @@
 </div>
 </header>
 <main id="tartalom">
-<section class="hero"><div class="botanical-canopy"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<section class="hero"><div class="botanical-canopy" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320"><use href="#clematis-open"/></svg><img class="botanical-branch" src="images/clematis-eliza.png" alt=""></div>
 <div class="hero-copy">
 <div class="eyebrow">Sipos Eliza mesterkozmetikus · Budapest</div>
 <h1>A bőröd ritmusára<br>hangolódva</h1>
@@ -272,14 +367,15 @@
 </figure>
 </section>
 <section class="section intro center">
+<div class="section-decoration branch-intro" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320"><use href="#clematis-buds"/></svg></div>
 <div class="narrow reveal">
 <h2>Minden bőr más.<br>A gondoskodás is legyen az</h2>
 <p>Lehet, hogy feszesebb, üdébb bőrre vágysz. Az is lehet, hogy pattanásokkal küzdesz. Együtt kiderítjük, mire van szüksége a bőrödnek, és mit tehetsz érte.</p>
 </div>
 </section>
-<section class="section treatments" id="kezelesek"><div class="botanical-border"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<section class="section treatments" id="kezelesek"><div class="botanical-border"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-side"/></svg></div>
 <div class="wrap">
-<div class="center reveal">
+<div class="reveal">
 <div class="eyebrow">Kezelések a bőröd igényei szerint</div>
 <h2>Merre induljunk el együtt?</h2>
 </div>
@@ -354,7 +450,7 @@
 </div>
 </section>
 <section class="section about" id="rolunk">
-<div class="section-decoration branch-upper" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<div class="section-decoration branch-upper" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-side"/></svg></div>
 <div class="narrow center reveal">
 <div class="eyebrow">Örülök, hogy itt vagy</div>
 <h2>Szia, Eliza vagyok.<br>A leendő kozmetikusod</h2>
@@ -387,7 +483,7 @@
 </div>
 </section>
 <section class="section reviews" id="velemenyek">
-<div class="section-decoration arc-lower" aria-hidden="true"></div>
+<div class="section-decoration branch-reviews" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-open"/></svg></div>
 <div class="narrow">
 <div class="center reveal">
 <div class="eyebrow">Vendégeim mesélik</div>
@@ -414,7 +510,7 @@
 </div>
 </section>
 <section class="section" id="folyamat">
-<div class="section-decoration branch-process" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<div class="section-decoration branch-process" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-vine"/></svg></div>
 <div class="wrap process-layout">
 <div class="process-heading reveal">
 <div class="eyebrow">Az első találkozástól az otthoni rutinig</div>
@@ -446,7 +542,7 @@
 </ol>
 </div>
 </section>
-<section class="guarantee center"><div class="botanical-border"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<section class="guarantee center"><div class="botanical-border"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-tendril"/></svg></div>
 <div class="narrow reveal">
 <svg class="design-icon section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3Zm-4 9 3 3 5-6"/></svg>
 <h2>A gondoskodás mellé<br>elégedettségi garancia</h2>
@@ -456,6 +552,7 @@
 </section>
 <div class="newsletter-surround">
 <section class="wrap newsletter reveal soft" id="kisokos">
+<div class="section-decoration branch-newsletter" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320"><use href="#clematis-buds"/></svg></div>
 <div>
 <div class="eyebrow">Gondoskodás a hétköznapokra</div>
 <h2>Jó szokásokkal<br>kezdődik</h2>
@@ -475,7 +572,7 @@
 </section>
 </div>
 <section class="section faq">
-<div class="section-decoration branch-lower" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<div class="section-decoration branch-lower" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-tendril"/></svg></div>
 <div class="narrow reveal">
 <div class="center">
 <div class="eyebrow">Jó tudni, mielőtt megérkezel</div>
@@ -500,7 +597,7 @@
 </div>
 </section>
 <section class="section" id="kapcsolat">
-<div class="section-decoration branch-contact" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<div class="section-decoration branch-contact" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-side"/></svg></div>
 <div class="wrap contact">
 <div class="reveal">
 <div class="eyebrow">Szeretettel várlak</div>
@@ -531,7 +628,7 @@
 </section>
 </main>
 <footer class="footer">
-<div class="section-decoration branch-footer" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 230 300" aria-hidden="true"><use href="#botanical-sprig"/></svg></div>
+<div class="section-decoration branch-footer" aria-hidden="true"><svg class="botanical-branch" viewBox="0 0 360 320" aria-hidden="true"><use href="#clematis-vine"/></svg></div>
 <div class="wrap">
 <div class="footer-top">
 <a href="#tartalom" aria-label="Vissza az oldal tetejére">
@@ -560,7 +657,7 @@ function syncContactSubmit(){ contactSubmit.disabled = !contactConsent.checked; 
 contactConsent.addEventListener('change', syncContactSubmit);
 addEventListener('pageshow', syncContactSubmit);
 syncContactSubmit();
-const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menü megnyitása')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.classList.contains('open')){menu.focus();closeMenu()}}});const header=document.querySelector('.header');const syncHeader=()=>header.classList.toggle('scrolled',scrollY>20);addEventListener('scroll',syncHeader,{passive:true});addEventListener('pageshow',syncHeader);syncHeader();document.querySelectorAll('form[data-preview]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault()}));document.querySelectorAll('a[href="#adatkezeles"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('adatkezeles').open=true));if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');observer.unobserve(entry.target)}}),{threshold:.07});document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('pending');observer.observe(el)})}
+const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menü megnyitása')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.classList.contains('open')){menu.focus();closeMenu()}}});const header=document.querySelector('.header');const syncHeader=()=>header.classList.toggle('scrolled',scrollY>32);addEventListener('scroll',syncHeader,{passive:true});addEventListener('pageshow',syncHeader);syncHeader();document.querySelectorAll('form[data-preview]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault()}));document.querySelectorAll('a[href="#adatkezeles"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('adatkezeles').open=true));if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');observer.unobserve(entry.target)}}),{threshold:.07});document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('pending');observer.observe(el)})}
 </script>
 </body>
 </html>
