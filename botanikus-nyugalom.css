@@ -34,7 +34,7 @@
   position: absolute;
   width: clamp(145px, 29vw, 420px);
   color: var(--botanical-ink);
-  opacity: .22;
+  opacity: .32;
 }
 .botanical-canopy .botanical-branch:first-child { top: -5px; left: -46px; transform: rotate(10deg); }
 .botanical-canopy .botanical-branch:last-child { top: 62px; right: -49px; transform: scaleX(-1) rotate(10deg); }
@@ -64,18 +64,24 @@
 .botanical .botanical-border .botanical-branch {
   position: absolute;
   width: clamp(120px, 19vw, 246px);
-  top: -22px;
+  top: calc(-22px + 3rem);
   right: -28px;
   color: var(--botanical-ink);
-  opacity: .22;
+  opacity: .32;
   transform: scaleX(-1) rotate(28deg);
 }
 .botanical .guarantee .botanical-border .botanical-branch {
-  inset: auto auto -32px -20px;
+  inset: auto auto calc(-32px + 2rem) -20px;
   color: var(--botanical-ink-light);
-  opacity: .2;
+  opacity: .30;
   transform: rotate(13deg);
+  filter: brightness(0) invert(88%) sepia(16%) saturate(490%) hue-rotate(305deg);
 }
+.botanical .guarantee .botanical-border .guarantee-buds {
+  inset: 8px -36px auto auto;
+  transform: rotate(-74deg) scaleX(-1);
+}
+
 .photo-frame {
   --photo-radius: 48% 48% 20px 20px / 39% 39% 20px 20px;
   position: relative;
@@ -110,7 +116,7 @@
 }
 
 @media (max-width: 680px) {
-  .botanical-canopy .botanical-branch { opacity: .16; }
+  .botanical-canopy .botanical-branch { opacity: .26; }
   .botanical-canopy .botanical-branch:first-child { top: -45px; left: -49px; }
   .botanical-canopy .botanical-branch:last-child { top: 175px; right: -58px; }
   .botanical .step-number { position: absolute; }
@@ -133,16 +139,33 @@
   position: absolute;
   width: clamp(104px, 19vw, 248px);
   color: var(--botanical-ink);
-  opacity: .20;
+  opacity: .30;
 }
 .branch-intro .botanical-branch { bottom: -18px; left: -30px; transform: rotate(13deg); }
 .branch-upper .botanical-branch { top: 2px; left: -34px; transform: rotate(29deg); }
-.branch-lower .botanical-branch { top: 5px; left: -29px; transform: rotate(23deg); }
-.branch-newsletter .botanical-branch { bottom: -20px; right: -12px; width: clamp(118px, 18vw, 231px); opacity: .18; transform: scaleX(-1) rotate(20deg); }
-.branch-reviews .botanical-branch {
-  right: -26px;
-  bottom: -22px;
-  transform: scaleX(-1) rotate(8deg);
+.branch-lower .faq-branch-upper { top: 5px; left: -29px; transform: rotate(23deg); }
+.branch-lower .faq-branch-lower {
+  right: -24px;
+  bottom: -14px;
+  transform: scaleX(-1) rotate(12deg);
+}
+.branch-newsletter .newsletter-clematis {
+  bottom: 8px;
+  left: 14px;
+  width: var(--newsletter-clematis-size);
+  height: auto;
+  opacity: .36;
+}
+.branch-reviews .reviews-branch-upper {
+  top: clamp(6px, 3vw, 44px);
+  right: -30px;
+  transform: scaleX(-1) rotate(18deg);
+}
+
+.branch-reviews .reviews-branch-lower {
+  bottom: calc(8px - 2rem);
+  left: -36px;
+  transform: scale(-1, -1) rotate(-74deg) scaleX(-1);
 }
 
 .newsletter-surround {
@@ -150,11 +173,24 @@
   padding-block: clamp(28px, 5vw, 64px);
 }
 .botanical .newsletter {
+  --newsletter-clematis-size: clamp(144px, 15vw, 210px);
   background: rgb(239 220 215 / 68%);
   box-shadow: 0 25px 54px #733e4c3a;
   border: 1px solid #fff8;
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
+}
+
+.botanical .newsletter .branch-newsletter + div {
+  padding-bottom: calc(var(--newsletter-clematis-size) - 40px);
+}
+@media (max-width: 680px) {
+  .botanical .newsletter .branch-newsletter + div {
+    padding-bottom: 0;
+  }
+  .botanical .newsletter {
+    padding-bottom: calc(var(--newsletter-clematis-size) + 8px);
+  }
 }
 
 .branch-process .botanical-branch {
@@ -164,25 +200,32 @@
   transform: scaleX(-1) rotate(42deg);
 }
 .branch-contact .botanical-branch {
-  bottom: -28px;
-  left: -27px;
-  width: clamp(108px, 21vw, 290px);
-  transform: rotate(20deg);
+  bottom: 24px;
+  left: -12px;
+  width: clamp(100px, calc((100% - 1200px) / 2), 210px);
+  transform: rotate(12deg);
+}
+@media (max-width: 900px) {
+  .branch-contact .botanical-branch {
+    bottom: 16px;
+    width: 72px;
+  }
 }
 .branch-footer .botanical-branch {
   top: 4px;
   right: -22px;
   width: clamp(102px, 17vw, 220px);
   color: var(--botanical-ink-light);
-  opacity: .22;
+  opacity: .32;
   transform: scaleX(-1) rotate(43deg);
+  filter: brightness(0) invert(88%) sepia(16%) saturate(490%) hue-rotate(305deg);
 }
 
 @media (max-width: 680px) {
-  .section-decoration .botanical-branch { opacity: .13; }
+  .section-decoration .botanical-branch { opacity: .23; }
   .botanical .botanical-border .botanical-branch,
   .botanical .guarantee .botanical-border .botanical-branch {
     width: clamp(110px, 29vw, 165px);
-    opacity: .16;
+    opacity: .26;
   }
 }
