@@ -29,6 +29,8 @@
 .botanical .hero-photo img,
 .photo-frame img {
   border-radius: 50% / var(--photo-curve-depth, clamp(24px, 5vw, 52px));
+  outline: 1px solid var(--color-brand-accent);
+  outline-offset: 4px;
   box-shadow: 0 5px 12px rgb(129 78 107 / 13%),
     0 16px 34px rgb(159 101 137 / 23%);
 }
