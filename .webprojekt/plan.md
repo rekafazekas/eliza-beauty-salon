@@ -28,6 +28,6 @@ Középre rendezett nyitó szakasz és széles fotókompozíció finom papírtex
 
 ## Megtekintés
 
-A kiválasztott 4. koncepció, a **Botanikus nyugalom**, a projekt [kezdőoldala](../index.html).
+A kiválasztott 4. koncepció, a **Eliza Beauty Salon**, a projekt [kezdőoldala](../index.html).
 
 Az 1., 2., 3. és 5. változat az [archivált koncepciók áttekintő oldaláról](../archiv-koncepciok/index.html) nyitható meg.

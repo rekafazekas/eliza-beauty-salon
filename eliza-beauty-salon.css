@@ -7,7 +7,7 @@
 .btn .design-icon { width: 19px; height: 19px; margin-right: 8px; }
 .contact-info .design-icon { width: 19px; height: 19px; margin-right: 10px; }
 
-.botanical {
+.eliza-beauty-salon {
   --color-brand-bg: #fdf6f2;
   --color-brand-surface: #efdcd7;
   --color-brand-primary: #8a4658;
@@ -15,18 +15,18 @@
   --hero-edge: #f0d8d2;
   --hero-outline: #9a536a91;
 }
-.botanical .hero {
+.eliza-beauty-salon .hero {
   background: linear-gradient(var(--hero-edge), transparent 96px),
     radial-gradient(ellipse at 50% 46%, #fff9f3 12%, var(--hero-edge) 80%);
   padding-bottom: 25px;
   border-radius: 0 0 48% 45% / 0 0 6% 5%;
 }
-.botanical .hero-copy { position: relative; z-index: 1; }
-.botanical .hero-photo { max-width: 1100px; }
-.botanical .hero-photo img {
+.eliza-beauty-salon .hero-copy { position: relative; z-index: 1; }
+.eliza-beauty-salon .hero-photo { max-width: 1100px; }
+.eliza-beauty-salon .hero-photo img {
   --photo-curve-depth: clamp(30px, 7vw, 80px);
 }
-.botanical .hero-photo img,
+.eliza-beauty-salon .hero-photo img,
 .photo-frame img {
   border-radius: 50% / var(--photo-curve-depth, clamp(24px, 5vw, 52px));
   outline: 1px solid var(--color-brand-accent);
@@ -34,42 +34,42 @@
   box-shadow: 0 5px 12px rgb(129 78 107 / 13%),
     0 16px 34px rgb(159 101 137 / 23%);
 }
-.botanical .leaf-note {
+.eliza-beauty-salon .leaf-note {
   background: radial-gradient(ellipse at 28% 16%, #fffdf7db, transparent 72%),
     rgb(248 235 230 / 88%);
   border-color: rgb(255 252 247 / 85%);
   box-shadow: inset 0 1px 0 #fff9, 0 12px 28px #65304038;
 }
-.botanical .section-icon {
+.eliza-beauty-salon .section-icon {
   display: block;
   width: 36px;
   height: 36px;
   margin-bottom: 14px;
   color: var(--color-brand-primary);
 }
-.botanical .center .section-icon { margin-inline: auto; }
-.botanical .guarantee .section-icon { color: #deb38f; }
+.eliza-beauty-salon .center .section-icon { margin-inline: auto; }
+.eliza-beauty-salon .guarantee .section-icon { color: #deb38f; }
 
-.botanical .treatment h3 {
+.eliza-beauty-salon .treatment h3 {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.botanical .treatment h3 .design-icon { color: var(--color-brand-primary); }
-.botanical .step-number {
+.eliza-beauty-salon .treatment h3 .design-icon { color: var(--color-brand-primary); }
+.eliza-beauty-salon .step-number {
   background: #f5e0dd;
   position: relative;
 }
 
 @media (max-width: 680px) {
-  .botanical .step-number { position: absolute; }
+  .eliza-beauty-salon .step-number { position: absolute; }
 }
 
 .newsletter-surround {
   position: relative;
   padding-block: clamp(28px, 5vw, 64px);
 }
-.botanical .newsletter {
+.eliza-beauty-salon .newsletter {
   background: radial-gradient(ellipse clamp(150px, 28%, 310px) 130px at 93% 0%,
       #fffdf4e0, #fff5ee80 42%, transparent 100%),
     radial-gradient(ellipse clamp(110px, 21%, 235px) 95px at 100% 11%,
