@@ -9,215 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com">
-</script>
-<script>if(window.tailwind){tailwind.config={theme:{extend:{colors:{'brand-primary':'var(--color-brand-primary)','brand-secondary':'var(--color-brand-secondary)','brand-accent':'var(--color-brand-accent)','brand-bg':'var(--color-brand-bg)','brand-surface':'var(--color-brand-surface)','brand-text':'var(--color-brand-text)','brand-muted':'var(--color-brand-muted)'},fontFamily:{heading:'var(--font-heading)',body:'var(--font-body)'}}}}}</script>
-<style>
-:root{--color-brand-primary:#8E4A5A;--color-brand-secondary:#6E3644;--color-brand-accent:#C9A27E;--color-brand-bg:#FAF6F2;--color-brand-surface:#F1E6DF;--color-brand-text:#2E2626;--color-brand-muted:#6B5F5C;--font-heading:'Cormorant Garamond',Georgia,serif;--font-body:'Jost',system-ui,sans-serif;--line:#E3D6CF}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:112px}body{margin:0;background:var(--color-brand-bg);color:var(--color-brand-text);font-family:var(--font-body);font-size:18px;line-height:1.65}body:before{content:"";position:fixed;inset:0;opacity:.045;pointer-events:none;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.4' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}h1,h2,h3,p,figure{margin:0}body h1,body h2,body h3{font-family:var(--font-heading);font-weight:500;line-height:1.12}body h1{font-size:clamp(40px,5.1vw,64px);letter-spacing:-.035em}body h2{font-size:clamp(32px,3.7vw,44px);letter-spacing:-.025em}body h3{font-size:28px;font-weight:600}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a,input,textarea,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--color-brand-primary);outline-offset:5px}button{cursor:pointer}img{display:block;width:100%;object-fit:cover}p+p{margin-top:24px}p{color:var(--color-brand-muted)}
-.wrap{width:min(1200px,calc(100% - 80px));margin:auto}
-.narrow{width:min(680px,calc(100% - 40px));margin:auto}
-.center{text-align:center}
-.section{--section-spacing:112px;padding-block:var(--section-spacing)}
-.eyebrow{font-size:13px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--color-brand-primary);margin-bottom:12px}
-.btn{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:16px 30px;border-radius:999px;background:var(--color-brand-primary);color:white;border:1px solid var(--color-brand-primary);font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;transition:transform .3s ease-out,background .3s,box-shadow .3s}
-.btn:hover{background:var(--color-brand-secondary);transform:translateY(-3px);box-shadow:0 12px 25px #6e364425}
-.btn.secondary{background:transparent;color:var(--color-brand-primary)}
-.btn.secondary:hover{background:#f1e6df}
-.text-link{display:inline-block;border-bottom:1px solid #8e4a5a70;color:var(--color-brand-primary);padding:8px 0;font-size:16px}
-.text-link-end{white-space:nowrap}
-.text-link-arrow{display:inline-block;width:1em;height:1em;margin-inline-start:.35em;vertical-align:middle}
-.text-link:hover{border-bottom-color:var(--color-brand-primary)}
-.motif{width:68px;height:36px;display:block;margin:0 auto 28px;color:var(--color-brand-accent)}
-.small{font-size:14px;line-height:1.5}
-.skip{position:fixed;top:-80px;left:20px;z-index:100;background:white;padding:12px}
-.skip:focus{top:12px}
-.header{--nav-height:102px;--nav-compact-height:76px;position:sticky;top:0;z-index:20;background:var(--hero-edge);margin-bottom:0;transition:background-color .4s,box-shadow .4s,margin-bottom .3s ease}
-/* Preserve the header's space in the page as the visible bar shrinks. */
-.header.scrolled{background:rgb(255 246 240 / 35%);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px -7px #4833222c;margin-bottom:calc(var(--nav-height) - var(--nav-compact-height))}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav-height);gap:32px;transition:min-height .3s ease}
-.header.scrolled .nav{min-height:var(--nav-compact-height)}
-.logo{width:130px}
-.navlinks{display:flex;align-items:center;gap:32px;font-size:15px}
-.navlinks a:not(.btn){padding:12px 0}
-.navlinks .btn{white-space:nowrap}
-.navlinks a:not(.btn):hover{color:var(--color-brand-primary)}
-.navlinks a[aria-current="page"],.footerlinks a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em}
-.menu{display:none;background:transparent;border:1px solid var(--line);border-radius:50%;width:48px;height:48px;padding:0;color:var(--color-brand-primary)}
-.menu svg{width:23px;height:23px}
-.menu-close-icon,.menu[aria-expanded="true"] .menu-open-icon{display:none}
-.menu[aria-expanded="true"] .menu-close-icon{display:inline}
-.hero{padding:66px 0 0;position:relative;overflow:hidden}
-.hero-copy{max-width:760px;margin:auto;text-align:center;padding:0 20px;position:relative}
-.hero-copy h1{max-width:700px;margin:auto}
-.hero-copy p{max-width:560px;margin:24px auto 30px}
-.actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.hero-photo{position:relative;isolation:isolate;margin:56px auto 0;width:min(1280px,calc(100% - 80px));padding:0 32px 40px}
-.hero-photo img{height:470px;object-position:center 45%}
-.leaf-note{position:absolute;z-index:3;right:2%;bottom:77px;width:158px;height:158px;padding:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;background:#faf6f2df;backdrop-filter:blur(8px);border:1px solid #fff9;box-shadow:0 18px 36px #79533e14;font-family:var(--font-heading);font-size:23px;line-height:1.12;animation:breathe 7s ease-in-out infinite}
-.intro{padding-top:76px}
-.intro h2{max-width:540px;margin:auto}
-.intro p{margin:24px auto 0;max-width:620px}
-.treatments{position:relative;background:var(--color-brand-surface);border-radius:50% 50% 0 0 / 80px 80px 0 0;margin-top:20px}
-.treatment-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:start;margin-top:56px}
-.treatment{position:relative}
-.treatment:nth-child(2){margin-top:80px}
-.treatment img{height:360px}
-.treatment:nth-child(2) img{height:300px}
-.treatment h3{margin:28px 0 16px;font-size:34px}
-.treatment p{max-width:470px}
-.treatment .small{margin-top:18px}
-.treatment details{margin-top:16px}
-.treatment summary{font-size:16px}
-.price-list{padding:20px 0;font-size:15px;list-style:none}
-.price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:10px 0;border-bottom:1px solid #c9a27e66}
-.price-name{display:block;font-weight:500}
-.price-info{display:block;margin-top:3px;color:var(--color-brand-muted);font-size:.93em}
-.price-list b{font-weight:500;display:block;text-align:right;white-space:nowrap;color:var(--color-brand-primary)}
-.about{position:relative}
-.about .narrow>p{margin-top:28px}
-.signature{font-family:var(--font-heading);font-size:32px;color:var(--color-brand-primary);margin-top:30px}
-.credentials{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:8px;margin:32px 0 0;padding:22px 0 0;border-top:1px solid var(--line);list-style:none;text-align:center}
-.credentials strong{display:block;font:600 clamp(29px,4vw,40px)/1.1 var(--font-heading);color:var(--color-brand-primary);margin-bottom:6px}
-.credentials span{display:block;font-size:clamp(11px,2.9vw,14px);line-height:1.35;color:var(--color-brand-muted);overflow-wrap:anywhere}
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
-.values article{text-align:center;padding:0 16px}
-.values .design-icon{display:block;margin:0 auto 12px;color:var(--color-brand-primary)}
-.values p{font-size:16px;margin-top:16px}
-.values h3{font-size:26px}
-.reviews{padding-block:104px;background:#f3ebe4;border-radius:48% 48% 0 0 / 70px 70px 0 0}
-.reviews h2{margin-bottom:30px}
-.review{position:relative;padding:36px 0;border-bottom:1px solid #d5bfae}
-.review:last-child{border:0;padding-bottom:0}
-.quote-mark{font-family:var(--font-heading);font-size:48px;line-height:1;color:var(--color-brand-accent)}
-.quote-mark-close{text-align:right}
-.review blockquote{margin:6px 0;font-size:inherit;line-height:1.7;color:var(--color-brand-text)}
-.review figcaption{display:flex;flex-direction:column;align-items:center;width:fit-content;gap:7px;font-size:15px;color:var(--color-brand-primary)}
-.review figcaption::after,.intro h2::after,.about h2::after,.reviews h2::after,.faq h2::after{content:"";width:26px;height:8px;border-top:1px solid var(--color-brand-accent);border-radius:50%;clip-path:inset(0 0 50% 0)}
-.intro h2::after,.about h2::after,.reviews h2::after,.faq h2::after{display:block;width:1.6em;height:.4em;margin:12px auto 0;border-top-color:var(--hero-outline)}
-.process-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,7vw,96px);align-items:start}
-.process-heading .text-link{margin-top:20px}
-.process-photo{margin-top:30px}
-.process-photo img{height:clamp(220px,32vw,360px)}
-.steps{--step-size:56px;--step-gap:30px;display:grid;gap:var(--step-gap);margin:0;padding:0;list-style:none}
-.steps li{position:relative;padding-left:calc(var(--step-size) + 20px);min-height:var(--step-size)}
-.steps li:not(:last-child)::before{content:"";position:absolute;top:calc(var(--step-size) / 2);bottom:calc(0px - var(--step-gap) - var(--step-size) / 2);left:calc(var(--step-size) / 2);border-left:1px solid var(--color-brand-accent)}
-.steps .step-number{position:absolute;z-index:1;top:0;left:0;width:var(--step-size);height:var(--step-size);margin:0}
-.step-number{font-family:var(--font-heading);font-size:44px;color:var(--color-brand-primary);width:72px;height:72px;border:1px solid #c9a27e77;border-radius:50% 50% 45% 50%;display:grid;place-items:center;margin-bottom:28px}
-.steps h3{font-size:25px;margin-bottom:18px}
-.steps p{font-size:16px}
-.guarantee{background:var(--color-brand-secondary);color:var(--color-brand-bg);padding:80px 20px;border-radius:50% 50% 0 0 / 45px 45px 0 0;position:relative;overflow:hidden}
-.guarantee p{color:#f1e6df;max-width:560px;margin:24px auto}
-.guarantee .text-link{color:#faf6f2;border-color:#c9a27e}
-.faq details{border-bottom:1px solid var(--line);padding:24px 0}
-.faq h2{margin-bottom:32px}summary{cursor:pointer;list-style:none;position:relative;padding-right:32px;font-weight:500}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:0;color:var(--color-brand-primary);font-size:24px;font-weight:400;top:-5px}details[open] summary:after{content:'−'}details>p{padding-top:18px;font-size:16px}
-.newsletter{background:var(--color-brand-surface);padding:80px 64px;border-radius:40px 160px 40px 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;position:relative;box-shadow:0 24px 60px #6b4a3410}
-.newsletter h2{max-width:380px}
-.newsletter-surround + .faq{padding-top:clamp(20px,3vw,40px)}
-.faq:has(+ #kapcsolat){padding-bottom:calc(var(--section-spacing) / 2)}
-.faq + #kapcsolat{padding-top:calc(var(--section-spacing) / 2)}
-.newsletter p{margin-top:24px}
-.newsletter .motif{margin-left:0}
-.form-grid{display:grid;gap:18px}label{font-size:14px;color:var(--color-brand-muted);display:block}input:not([type=checkbox]),textarea{display:block;background:#fffcf9;width:100%;padding:13px 16px;margin-top:7px;border:1px solid #d9c7bd;border-radius:12px;color:var(--color-brand-text);font-size:16px}.form-grid textarea{resize:vertical;min-height:120px;padding:16px 20px}
-.check{display:flex;align-items:start;gap:12px;font-size:13px;line-height:1.5}
-.check input{accent-color:var(--color-brand-primary);width:18px;height:18px;flex:none;margin-top:2px}
-.form-grid .btn:disabled{opacity:.64;cursor:not-allowed;transform:none;box-shadow:none;background:var(--color-brand-primary)}
-.contact{display:grid;grid-template-columns:.9fr 1fr;gap:112px}
-.contact h2{margin-bottom:24px}
-.contact-info{margin-top:36px;font-size:16px}
-.contact-info a{display:block;color:var(--color-brand-primary);margin-top:8px;overflow-wrap:anywhere}
-.contact-info p{margin-top:24px}
-.footer{background:var(--color-brand-text);color:var(--color-brand-bg);border-radius:50% 50% 0 0 / 36px 36px 0 0;padding:72px 0 28px;box-shadow:0 -14px 36px -10px #4833224d}
-.footer-top{display:flex;justify-content:space-between;gap:32px;align-items:flex-start}
-.footer .logo{width:150px}
-.footer p{color:#ddcec7;max-width:360px;font-size:15px}
-.footerlinks{display:flex;gap:26px;font-size:14px}
-.footer-brand p{margin-top:16px}
-.footer-contact{min-width:0;font-size:15px}
-.footer-contact address{font-style:normal;overflow-wrap:anywhere}
-.footer-contact address a{display:block;width:fit-content;text-decoration:underline;text-underline-offset:3px}
-.footer-contact p{margin-top:12px}
-.footer a:focus-visible{outline-color:var(--color-brand-accent)}
-.footer-bottom{border-top:1px solid #faf6f225;margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;font-size:12px;color:#ddcec7}
-.footer-bottom a{text-decoration:underline;text-underline-offset:3px}
-.privacy{margin-top:24px;font-size:13px;color:#ddcec7}
-.privacy summary:after{color:#ddcec7}
-.privacy p{font-size:13px;max-width:680px}
-.hero-copy>*{animation:arrive .9s both}
-.hero-copy h1{animation-delay:.1s}
-.hero-copy p{animation-delay:.2s}
-.hero-copy .actions{animation-delay:.3s}
-.hero-photo{animation:unveil 1.4s backwards}
-.reveal{transition:opacity .8s,transform 1s}
-.js .reveal.pending{opacity:0;transform:translateY(22px)}
-.js .reveal.soft.pending{transform:scale(.98)}
-@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes unveil{from{opacity:0;clip-path:inset(12% calc(50% - 50vw) 0)}to{opacity:1;clip-path:inset(-100px calc(50% - 50vw))}}
-@keyframes breathe{50%{transform:translateY(-7px)}}
-@media(min-width:1600px){.hero{padding-top:80px}}
-@media(max-width:900px){.wrap{width:calc(100% - 48px)}
-.navlinks{gap:20px}
-.navlinks .btn{padding:14px 20px}
-.treatment-grid{gap:40px}
-.hero-photo{width:calc(100% - 40px);padding-left:15px;padding-right:15px}
-.hero-photo img{height:400px}
-.newsletter{padding:56px 40px;gap:40px}
-.contact{gap:56px}
-.footer-top{flex-wrap:wrap}
-.values{gap:16px}
-}
-@media(max-width:800px){
-.header{--nav-height:86px;--nav-compact-height:68px}
-.logo{width:110px}
-.menu{display:grid;place-items:center}
-.navlinks{position:absolute;top:100%;left:0;right:0;background:#faf6f2;box-shadow:0 20px 24px #48332214;padding:20px;gap:8px;align-items:stretch;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
-.navlinks.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .48s ease,transform .48s cubic-bezier(.22,1,.36,1),visibility 0s}
-.navlinks{max-height:calc(100dvh - 100%);overflow-y:auto}
-.navlinks.open a{animation:arrive .55s cubic-bezier(.22,1,.36,1) both}
-.navlinks.open a:nth-child(2){animation-delay:.04s}
-.navlinks.open a:nth-child(3){animation-delay:.08s}
-.navlinks.open a:nth-child(4){animation-delay:.12s}
-.navlinks a{padding:12px 20px!important}
-}
-@media(max-width:680px){body{font-size:16px}
-.wrap{width:calc(100% - 40px)}
-.section{--section-spacing:64px}
-.hero{padding-top:40px}
-.eyebrow{font-size:12px}
-.hero-copy p{margin:24px auto}
-.actions{gap:12px}
-.actions .btn{width:100%;max-width:310px}
-.hero-photo{margin-top:40px;width:calc(100% - 30px);padding:0 10px 40px}
-.hero-photo img{height:300px;object-position:52% center}
-.leaf-note{width:112px;height:112px;padding:12px;font-size:17px;right:0;bottom:26px}
-.intro{padding-top:56px}
-.treatments{border-radius:50% 50% 0 0 / 30px 30px 0 0}
-.treatment-grid{grid-template-columns:1fr;margin-top:36px;gap:48px}
-.treatment:nth-child(2){margin-top:0}
-.treatment img{height:310px}
-.treatment:nth-child(2) img{height:260px}
-.treatment h3{font-size:28px}
-.values{grid-template-columns:1fr;gap:28px;margin-top:48px}
-.values article{text-align:left;padding:0}
-.values .design-icon{margin-left:0}
-.reviews{padding-block:58px;border-radius:50% 50% 0 0 / 28px 28px 0 0}
-.review{padding:28px 0}
-.process-layout{grid-template-columns:1fr;gap:36px}
-.process-photo img{height:clamp(200px,64vw,310px)}
-.steps{--step-size:52px;--step-gap:28px}
-.steps h3{font-size:24px;margin-bottom:12px}
-.guarantee{padding:64px 20px}
-.newsletter{grid-template-columns:1fr;gap:32px;padding:36px clamp(18px,5vw,24px);border-radius:24px 80px 24px 24px;width:calc(100% - 48px)}
-.contact{grid-template-columns:1fr;gap:40px}
-.footer{padding-top:56px}
-.footer-top{display:block}
-.footer-top>*+*{margin-top:24px}
-.footerlinks{gap:20px;flex-wrap:wrap}
-.footer-bottom{display:block}
-.footer-bottom a{display:inline-block;margin-top:12px}
-.faq details{padding:20px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
-.js .reveal.pending{opacity:1;transform:none}}
-</style>
 <link rel="stylesheet" href="eliza-beauty-salon.css">
 </head>
 <body class="eliza-beauty-salon">
@@ -246,11 +37,11 @@
 <section class="hero">
 <div class="hero-copy">
 <div class="eyebrow">Sipos Eliza mesterkozmetikus · Budapest</div>
-<h1>Arckezelések a bőröd<br>igényei szerint</h1>
-<p>A bőröd igényeihez igazítom a kezelést és a természetes hatóanyagokat, hogy újra jól érezd magad a bőrödben.</p>
+<h1>Nálam az arckezelés veled kezdődik</h1>
+<p>Ha feszesebb, üdébb bőrre vágysz, először felmérem a bőröd állapotát, és ehhez igazítom a bőrfiatalító arckezelést.</p>
 <div class="actions">
 <a class="btn" href="#kapcsolat"><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>Időpontot kérek</a>
-<a class="btn secondary" href="#kezelesek">Megnézem a kezeléseket</a>
+<a class="btn secondary" href="kezelesek.html">Megnézem a kezeléseket</a>
 </div>
 </div>
 <!-- Illustrative stock image, Pexels photo 6663574. Not Eliza or her salon. -->
@@ -277,7 +68,6 @@
 <figure class="photo-frame"><img loading="lazy" src="https://images.pexels.com/photos/6724479/pexels-photo-6724479.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Érett bőr ápolása, illusztratív fotó"></figure>
 <h3><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8ZM19 14v6m-3-3h6"/></svg><span>Bőrfiatalító arckezelések</span></h3>
 <p>A Belico és a Mesotica kezeléseivel hidratálom a bőröd, és segítem a megújulását. A hatóanyagokat a bőröd állapota alapján választom ki.</p>
-<p class="small">Belico-kezelések: 18 000 Ft-tól<br>Mesotica-arckezelés: 22 500 Ft</p>
 <details>
 <summary>Bőrfiatalító kezelések és csomagok</summary>
 <ul class="price-list">
@@ -312,15 +102,14 @@
 <b>99 000 Ft</b>
 </li>
 </ul>
-<a class="text-link" href="#kapcsolat">Segítséget kérek a <span class="text-link-end">választáshoz<svg class="text-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.75M9.25 4l4 4-4 4"/></svg></span></a>
 </details>
+<a class="text-link" href="kezelesek.html#borfiatalitas">Bőrfiatalító kezelések és árak →</a>
 </article>
 <article class="treatment reveal soft">
 <!-- Pexels 7581078, illustrative treatment photo. -->
 <figure class="photo-frame"><img loading="lazy" src="https://images.pexels.com/photos/7581078/pexels-photo-7581078.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Személyre szabott arcbőrápolás, illusztráció"></figure>
 <h3><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg><span>Aknés bőr kezelése</span></h3>
 <p>A kezelés során megtisztítom a bőröd, és segítek csökkenteni a gyulladást. Azt is megbeszéljük, hogyan érdemes otthon ápolnod a bőröd.</p>
-<p class="small">Akné elleni kezelés (75 perc)<br>20 000 Ft</p>
 <details>
 <summary>Akné elleni kezelés és csomag tiniknek</summary>
 <ul class="price-list">
@@ -335,20 +124,28 @@
 <b>59 000 Ft</b>
 </li>
 </ul>
-<a class="text-link" href="#kapcsolat">Időpontot <span class="text-link-end">kérek<svg class="text-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.75M9.25 4l4 4-4 4"/></svg></span></a>
 </details>
+<a class="text-link" href="kezelesek.html#akne">Aknékezelés és árak →</a>
 </article>
 </div>
 </div>
 </section>
 <section class="section about" id="rolunk">
-<div class="narrow center reveal">
+<div class="narrow center reveal about-layout">
+<div class="about-copy">
 <div class="eyebrow">Örülök, hogy itt vagy</div>
 <h2>Szia, Eliza vagyok!</h2>
 <p>Szeretném, hogy a szalonban legyen egy kis időd magadra, és a kezelés után is jól érezd magad a bőrödben. Az első alkalommal megbeszéljük, mi foglalkoztat, és mit szeretnél elérni.</p>
 <p>2011-ben nyitottam meg saját szalonomat. 2018-ban a Beauty Academy szakmai trénereként és oktatójaként dolgoztam, 2019-ben pedig mesterkozmetikusi címet szereztem. Azóta is rendszeresen továbbképzem magam.</p>
+<a class="text-link" href="rolunk.html">Megismerem Elizát →</a>
+</div>
+<div>
+<figure class="photo-frame about-portrait">
+<img src="images/eliza-portre.webp" alt="Eliza portréja" width="1122" height="1402" loading="lazy" decoding="async">
+</figure>
 <div class="signature">Sipos Eliza</div>
 <div class="small">mesterkozmetikus</div>
+</div>
 <ul class="credentials" role="list" aria-label="Szakmai adatok">
 <li><strong>14+</strong><span>év tapasztalat</span></li>
 <li><strong>1300+</strong><span>vendég</span></li>
@@ -411,7 +208,7 @@
 <li class="reveal">
 <div class="step-number" aria-hidden="true"><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></div>
 <h3>Egyeztetünk</h3>
-<p>Telefonon vagy a lenti űrlapon kérhetsz időpontot. Hétfőtől péntekig 9 és 16 óra között fogadlak.</p>
+<p>Telefonon vagy a lenti űrlapon kérhetsz időpontot. Ha az űrlapot küldöd el, e-mailben egyeztetünk. Hétfőtől péntekig 9 és 16 óra között fogadlak.</p>
 </li>
 <li class="reveal">
 <div class="step-number" aria-hidden="true"><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></div>
@@ -421,7 +218,7 @@
 <li class="reveal">
 <div class="step-number" aria-hidden="true"><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg></div>
 <h3>Arckezelés és masszázs</h3>
-<p>A megbeszélt kezelés mellé pihentető arcmasszázs is jár.</p>
+<p>A kezelés mellé pihentető arcmasszázs is jár. Finom mozdulatokkal segítek ellazítani az arcod, miközben te egy kicsit kiszakadhatsz a napi rohanásból.</p>
 </li>
 <li class="reveal">
 <div class="step-number" aria-hidden="true"><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 5v14c3-2 7-2 10 1 3-3 7-3 10-1V5c-3-2-7-2-10 1Zm0 0v14"/></svg></div>
@@ -436,7 +233,7 @@
 <svg class="design-icon section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3Zm-4 9 3 3 5-6"/></svg>
 <h2>A gondoskodás mellé<br>elégedettségi garancia</h2>
 <p>Ha legalább öt kezelés után nem vagy elégedett az eredménnyel, visszatérítem a kezelés díjának 50%-át.</p>
-<a href="#kezelesek" class="text-link">Megnézem a kezeléseket és <span class="text-link-end">csomagokat<svg class="text-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.75M9.25 4l4 4-4 4"/></svg></span></a>
+<a href="kezelesek.html#csomagok" class="text-link">Megnézem a kezeléseket és <span class="text-link-end">csomagokat<svg class="text-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.75M9.25 4l4 4-4 4"/></svg></span></a>
 </div>
 </section>
 <div class="newsletter-surround">
@@ -451,9 +248,9 @@
 </label>
 <label for="signup-email">E-mail-cím<input id="signup-email" type="email" name="email" autocomplete="email" required placeholder="anna@example.com">
 </label>
-<label class="check">
-<input type="checkbox" required>
-<span>Tudomásul veszem, hogy ez egy próbaűrlap. Az adatkezelési tájékoztató még készül.</span>
+<label class="check" for="signup-consent">
+<input id="signup-consent" name="privacy_acknowledged" type="checkbox" required>
+<span>Elolvastam és elfogadom az <a href="adatkezeles.html" target="_blank" rel="noopener">adatkezelési tájékoztatóban</a> foglaltakat.</span>
 </label>
 <button class="btn" type="submit">Kérem az ingyenes kisokost</button>
 </form>
@@ -506,7 +303,7 @@
 </label>
 <label class="check" for="contact-consent">
 <input id="contact-consent" name="privacy_acknowledged" type="checkbox" required>
-<span>Elolvastam és elfogadom az adatkezelési tájékoztatóban foglaltakat.</span>
+<span>Elolvastam és elfogadom az <a href="adatkezeles.html" target="_blank" rel="noopener">adatkezelési tájékoztatóban</a> foglaltakat.</span>
 </label>
 <button class="btn" type="submit" disabled>Időpontkérés elküldése</button>
 </form>
@@ -541,20 +338,8 @@
 <span>© Eliza Beauty Salon · Minden jog fenntartva.</span>
 <a href="adatkezeles.html">Adatkezelési tájékoztató</a>
 </div>
-<details class="privacy" id="adatkezeles">
-<summary>Tudnivalók az oldal előnézetéről</summary>
-<p>Ez a weboldal előnézeti változata. Az űrlapok csak kipróbálásra szolgálnak. A beírt adatokat az oldal nem küldi el és nem menti. Az adatkezelési tájékoztató és a kisokos a weboldal indulásakor lesz elérhető. A telefonszám és az e-mail-cím kitalált. A képek a kezelések hangulatát illusztrálják.</p>
-</details>
 </div>
 </footer>
-<script>
-const contactConsent = document.getElementById('contact-consent');
-const contactSubmit = contactConsent.form.querySelector('button[type="submit"]');
-function syncContactSubmit(){ contactSubmit.disabled = !contactConsent.checked; }
-contactConsent.addEventListener('change', syncContactSubmit);
-addEventListener('pageshow', syncContactSubmit);
-syncContactSubmit();
-const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menü megnyitása')}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.classList.contains('open')){menu.focus();closeMenu()}}});const header=document.querySelector('.header');const syncHeader=()=>header.classList.toggle('scrolled',scrollY>32);addEventListener('scroll',syncHeader,{passive:true});addEventListener('pageshow',syncHeader);syncHeader();document.querySelectorAll('form[data-preview]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault()}));document.querySelectorAll('a[href="#adatkezeles"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('adatkezeles').open=true));if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');observer.unobserve(entry.target)}}),{threshold:.07});document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('pending');observer.observe(el)})}
-</script>
+<script src="eliza-beauty-salon.js"></script>
 </body>
 </html>
