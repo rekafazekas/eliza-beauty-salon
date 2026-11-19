@@ -17,7 +17,7 @@
 .wrap{width:min(1200px,calc(100% - 80px));margin:auto}
 .narrow{width:min(680px,calc(100% - 40px));margin:auto}
 .center{text-align:center}
-.section{padding:112px 0}
+.section{--section-spacing:112px;padding-block:var(--section-spacing)}
 .eyebrow{font-size:13px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--color-brand-primary);margin-bottom:12px}
 .btn{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:16px 30px;border-radius:999px;background:var(--color-brand-primary);color:white;border:1px solid var(--color-brand-primary);font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;transition:transform .3s ease-out,background .3s,box-shadow .3s}
 .btn:hover{background:var(--color-brand-secondary);transform:translateY(-3px);box-shadow:0 12px 25px #6e364425}
@@ -39,7 +39,9 @@
 .logo{width:130px}
 .navlinks{display:flex;align-items:center;gap:32px;font-size:15px}
 .navlinks a:not(.btn){padding:12px 0}
-.navlinks a:hover{color:var(--color-brand-primary)}
+.navlinks .btn{white-space:nowrap}
+.navlinks a:not(.btn):hover{color:var(--color-brand-primary)}
+.navlinks a[aria-current="page"],.footerlinks a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em}
 .menu{display:none;background:transparent;border:1px solid var(--line);border-radius:50%;width:48px;height:48px;padding:0;color:var(--color-brand-primary)}
 .menu svg{width:23px;height:23px}
 .menu-close-icon,.menu[aria-expanded="true"] .menu-open-icon{display:none}
@@ -111,6 +113,8 @@
 .newsletter{background:var(--color-brand-surface);padding:80px 64px;border-radius:40px 160px 40px 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;position:relative;box-shadow:0 24px 60px #6b4a3410}
 .newsletter h2{max-width:380px}
 .newsletter-surround + .faq{padding-top:clamp(20px,3vw,40px)}
+.faq:has(+ #kapcsolat){padding-bottom:calc(var(--section-spacing) / 2)}
+.faq + #kapcsolat{padding-top:calc(var(--section-spacing) / 2)}
 .newsletter p{margin-top:24px}
 .newsletter .motif{margin-left:0}
 .form-grid{display:grid;gap:18px}label{font-size:14px;color:var(--color-brand-muted);display:block}input:not([type=checkbox]),textarea{display:block;background:#fffcf9;width:100%;padding:13px 16px;margin-top:7px;border:1px solid #d9c7bd;border-radius:12px;color:var(--color-brand-text);font-size:16px}.form-grid textarea{resize:vertical;min-height:120px;padding:16px 20px}
@@ -134,6 +138,7 @@
 .footer-contact p{margin-top:12px}
 .footer a:focus-visible{outline-color:var(--color-brand-accent)}
 .footer-bottom{border-top:1px solid #faf6f225;margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;font-size:12px;color:#ddcec7}
+.footer-bottom a{text-decoration:underline;text-underline-offset:3px}
 .privacy{margin-top:24px;font-size:13px;color:#ddcec7}
 .privacy summary:after{color:#ddcec7}
 .privacy p{font-size:13px;max-width:680px}
@@ -160,19 +165,22 @@
 .footer-top{flex-wrap:wrap}
 .values{gap:16px}
 }
-@media(max-width:680px){body{font-size:16px}
-.wrap{width:calc(100% - 40px)}
-.section{padding:64px 0}
+@media(max-width:800px){
 .header{--nav-height:86px;--nav-compact-height:68px}
 .logo{width:110px}
 .menu{display:grid;place-items:center}
 .navlinks{position:absolute;top:100%;left:0;right:0;background:#faf6f2;box-shadow:0 20px 24px #48332214;padding:20px;gap:8px;align-items:stretch;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
 .navlinks.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .48s ease,transform .48s cubic-bezier(.22,1,.36,1),visibility 0s}
+.navlinks{max-height:calc(100dvh - 100%);overflow-y:auto}
 .navlinks.open a{animation:arrive .55s cubic-bezier(.22,1,.36,1) both}
 .navlinks.open a:nth-child(2){animation-delay:.04s}
 .navlinks.open a:nth-child(3){animation-delay:.08s}
 .navlinks.open a:nth-child(4){animation-delay:.12s}
 .navlinks a{padding:12px 20px!important}
+}
+@media(max-width:680px){body{font-size:16px}
+.wrap{width:calc(100% - 40px)}
+.section{--section-spacing:64px}
 .hero{padding-top:40px}
 .eyebrow{font-size:12px}
 .hero-copy p{margin:24px auto}
@@ -216,7 +224,7 @@
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 <header class="header">
 <div class="wrap nav">
-<a href="#tartalom" aria-label="Az Eliza Beauty Salon főoldala">
+<a href="index.html" aria-label="Az Eliza Beauty Salon főoldala">
 <img class="logo" src="eliza-alapanyag/logo/logo.svg" alt="Eliza Beauty Salon">
 </a>
 <button class="menu" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="navlinks">
@@ -226,9 +234,10 @@
 </svg>
 </button>
 <nav id="navlinks" class="navlinks" aria-label="Főmenü">
-<a href="#kezelesek">Kezelések</a>
-<a href="#rolunk">Rólam</a>
-<a href="#velemenyek">Vendégeim mesélik</a>
+<a href="index.html" aria-current="page">Főoldal</a>
+<a href="kezelesek.html">Kezelések</a>
+<a href="rolunk.html">Rólunk</a>
+<a href="kapcsolat.html">Kapcsolat</a>
 <a class="btn" href="#kapcsolat"><svg class="design-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>Időpontot kérek</a>
 </nav>
 </div>
@@ -514,9 +523,10 @@
 <p>Arcápolás és egy kis nyugalom.</p>
 </div>
 <nav class="footerlinks" aria-label="Láblécmenü">
-<a href="#kezelesek">Kezelések</a>
-<a href="#rolunk">Rólam</a>
-<a href="#kapcsolat">Kapcsolat</a>
+<a href="index.html" aria-current="page">Főoldal</a>
+<a href="kezelesek.html">Kezelések</a>
+<a href="rolunk.html">Rólunk</a>
+<a href="kapcsolat.html">Kapcsolat</a>
 </nav>
 <div class="footer-contact">
 <address>
@@ -529,6 +539,7 @@
 </div>
 <div class="footer-bottom">
 <span>© Eliza Beauty Salon · Minden jog fenntartva.</span>
+<a href="adatkezeles.html">Adatkezelési tájékoztató</a>
 </div>
 <details class="privacy" id="adatkezeles">
 <summary>Tudnivalók az oldal előnézetéről</summary>
