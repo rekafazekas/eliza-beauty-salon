@@ -22,46 +22,13 @@
   border-radius: 0 0 48% 45% / 0 0 6% 5%;
 }
 .botanical .hero-copy { position: relative; z-index: 1; }
-.botanical .hero-photo {
-  --frame-gap: clamp(5px, 1vw, 12px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 1100px;
-}
+.botanical .hero-photo { max-width: 1100px; }
 .botanical .hero-photo img,
-.botanical .hero-photo::before,
-.botanical .hero-photo::after {
-  grid-area: 1 / 1;
-  border-radius: 50%;
-}
-.botanical .hero-photo img {
-  z-index: 1;
-  box-shadow: 0 18px 42px #713b4838;
-}
-.botanical .hero-photo::before,
-.botanical .hero-photo::after {
-  content: "";
-  pointer-events: none;
-}
-.botanical .hero-photo::before {
-  background: #bd778e33;
-  transform: translateY(calc(1.6 * var(--frame-gap)));
-}
-.botanical .hero-photo::after {
-  z-index: 2;
-  margin: calc(-1 * var(--frame-gap));
-  border: 2px solid var(--hero-outline);
-}
-@supports (mask-composite: exclude) {
-  .botanical .hero-photo::after {
-    border: 0;
-    padding: 2px;
-    background: linear-gradient(128deg,
-      var(--hero-outline) 22%, #bd8576 32%, #fff2e7 39%,
-      #c89484 45%, var(--hero-outline) 57%);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-  }
+.photo-frame img {
+  --photo-curve-depth: clamp(16px, 3.6vw, 36px);
+  border-radius: 10px 10px 50% 50% / 10px 10px var(--photo-curve-depth) var(--photo-curve-depth);
+  box-shadow: 0 5px 12px rgb(129 78 107 / 13%),
+    0 16px 34px rgb(159 101 137 / 23%);
 }
 .botanical .leaf-note {
   background: radial-gradient(ellipse at 28% 16%, #fffdf7db, transparent 72%),
@@ -79,28 +46,6 @@
 .botanical .center .section-icon { margin-inline: auto; }
 .botanical .guarantee .section-icon { color: #deb38f; }
 
-.photo-frame {
-  --photo-radius: 48% 48% 20px 20px / 39% 39% 20px 20px;
-  position: relative;
-  isolation: isolate;
-  padding: 0 8px 8px 0;
-}
-.treatment:nth-child(2) .photo-frame {
-  --photo-radius: 42% 48% 20px 20px / 29% 42% 20px 20px;
-}
-.photo-frame::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 8px 0 0 8px;
-  border: 1px solid var(--hero-outline);
-  border-radius: var(--photo-radius);
-  pointer-events: none;
-}
-.photo-frame img {
-  border-radius: var(--photo-radius);
-  box-shadow: 0 18px 42px #713b4832;
-}
 .botanical .treatment h3 {
   display: flex;
   align-items: center;
