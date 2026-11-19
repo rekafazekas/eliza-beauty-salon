@@ -23,10 +23,12 @@
 }
 .botanical .hero-copy { position: relative; z-index: 1; }
 .botanical .hero-photo { max-width: 1100px; }
+.botanical .hero-photo img {
+  --photo-curve-depth: clamp(30px, 7vw, 80px);
+}
 .botanical .hero-photo img,
 .photo-frame img {
-  --photo-curve-depth: clamp(16px, 3.6vw, 36px);
-  border-radius: 10px 10px 50% 50% / 10px 10px var(--photo-curve-depth) var(--photo-curve-depth);
+  border-radius: 50% / var(--photo-curve-depth, clamp(24px, 5vw, 52px));
   box-shadow: 0 5px 12px rgb(129 78 107 / 13%),
     0 16px 34px rgb(159 101 137 / 23%);
 }
