@@ -14,7 +14,8 @@
 <meta property="og:image:alt" content="Arcmasszázs gua sha kővel">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="eliza-alapanyag/logo/favicon.svg" type="image/svg+xml">
-<!-- TODO(végleges domain): abszolút canonical és og:url URL. -->
+<link rel="canonical" href="https://elizabeautysalonfr.netlify.app/kezelesek.html">
+<meta property="og:url" content="https://elizabeautysalonfr.netlify.app/kezelesek.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,7 +32,7 @@
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 <header class="header">
 <div class="wrap nav">
-<a href="index.html" aria-label="Az Eliza Beauty Salon főoldala">
+<a href="./" aria-label="Az Eliza Beauty Salon főoldala">
 <img class="logo" src="eliza-alapanyag/logo/logo.svg" alt="Eliza Beauty Salon">
 </a>
 <button class="menu" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="navlinks">
@@ -41,7 +42,7 @@
 </svg>
 </button>
 <nav id="navlinks" class="navlinks" aria-label="Főmenü">
-<a href="index.html">Főoldal</a>
+<a href="./">Főoldal</a>
 <a href="kezelesek.html" aria-current="page">Kezelések</a>
 <a href="rolunk.html">Rólunk</a>
 <a href="kapcsolat.html">Kapcsolat</a>
@@ -148,7 +149,8 @@
 <p>Hétfő–péntek: 9:00–16:00<br>Szombat és vasárnap: zárva<br>Előzetes időpont-egyeztetés szükséges.</p>
 </div>
 </div>
-<form method="dialog" class="form-grid reveal" data-preview="contact">
+<form name="idopontkeres" method="POST" action="/idopontkeres-visszajelzes.html" data-netlify="true" data-netlify-honeypot="bot-field" class="form-grid reveal">
+<div hidden><label>Hagyd üresen ezt a mezőt<input type="text" name="bot-field" autocomplete="off" tabindex="-1"></label></div>
 <label for="contact-name">Teljes név<input id="contact-name" name="name" autocomplete="name" required minlength="2" placeholder="Kovács Anna">
 </label>
 <label for="contact-email">E-mail-cím<input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="anna@example.com">
@@ -156,11 +158,12 @@
 <label for="contact-message">Miben segíthetek?<textarea id="contact-message" name="message" required minlength="10" placeholder="Írd meg, mi a kérdésed, vagy mikor szeretnél jönni.">
 </textarea>
 </label>
+<small>Ez a szalon egy iskolai vizsgamunkához készült, időpontot nem lehet foglalni. Az űrlap működik: ha elküldöd, a megadott adataidat továbbítja a Netlify rendszerébe.</small>
 <label class="check" for="contact-consent">
 <input id="contact-consent" name="privacy_acknowledged" type="checkbox" required>
 <span>Elolvastam és elfogadom az <a href="adatkezeles.html" target="_blank" rel="noopener">adatkezelési tájékoztatóban</a> foglaltakat.</span>
 </label>
-<button class="btn" type="submit" disabled>Időpontkérés elküldése</button>
+<button class="btn" type="submit">Időpontkérés elküldése</button>
 </form>
 </div>
 </section>
@@ -175,7 +178,7 @@
 <p>Arcápolás és egy kis nyugalom.</p>
 </div>
 <nav class="footerlinks" aria-label="Láblécmenü">
-<a href="index.html">Főoldal</a>
+<a href="./">Főoldal</a>
 <a href="kezelesek.html" aria-current="page">Kezelések</a>
 <a href="rolunk.html">Rólunk</a>
 <a href="kapcsolat.html">Kapcsolat</a>
