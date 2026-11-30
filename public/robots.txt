@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# TODO: Add the absolute sitemap URL once the production domain is confirmed.

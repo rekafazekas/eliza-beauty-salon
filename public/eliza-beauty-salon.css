@@ -75,7 +75,7 @@
 .values article{text-align:center;padding:0 16px}
 .values .design-icon{display:block;margin:0 auto 12px;color:var(--color-brand-primary)}
 .values p{font-size:16px;margin-top:16px}
-.values h3{font-size:26px}
+.values h3,body .values .value-heading{font-size:26px;font-weight:600;letter-spacing:normal}
 .reviews{padding-block:104px;background:#f3ebe4;border-radius:48% 48% 0 0 / 70px 70px 0 0}
 .reviews h2{margin-bottom:30px}
 .review{position:relative;padding:36px 0;border-bottom:1px solid #d5bfae}
@@ -339,3 +339,16 @@
 .booking-feedback .btn { margin-top: 1.5rem; }
 
 .footer-contact address strong { font-weight: 500; }
+
+.privacy-copy {
+  width: min(68ch, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 1rem 0 5rem;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.privacy-copy h2 { margin: 2em 0 .5em; font-size: clamp(1.65rem, 4vw, 2.25rem); }
+.privacy-copy p + p { margin-top: 1em; }
+.privacy-copy dt { font-weight: 600; margin-top: .75em; }
+.privacy-copy dd { margin: 0; }
+.privacy-copy a { text-decoration: underline; text-underline-offset: .18em; }
